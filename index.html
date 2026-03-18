@@ -252,7 +252,15 @@
             </div>
         </div>
     </div>
-
+<div class="panel" style="margin-bottom: 15px; background: var(--surface); border: 2px solid var(--primary);">
+    <span class="panel-title" style="color: var(--primary);">🔍 Recherche Dynamique</span>
+    <div style="display: flex; gap: 10px; align-items: center;">
+        <input type="text" id="mainSearch" placeholder="Rechercher un genre, un type, un ID..." 
+               style="flex: 1; padding: 12px; font-size: 14px; border-radius: 8px;"
+               onkeyup="filterTable()">
+        <span id="searchCount" style="font-weight: bold; color: var(--text-muted); font-size: 12px;"></span>
+    </div>
+</div>
     <div class="table-container">
         <table class="main-table">
             <thead><tr id="thr"></tr></thead>
@@ -296,7 +304,53 @@
         updateSelects();
         render();
     };
+function filterTable() {
+    const query = document.getElementById('mainSearch').value.toLowerCase();
+    const rows = document.querySelectorAll('#tby tr');
+    let visibleCount = 0;
 
+    rows.forEach(row => {
+        // On récupère tout le texte de la ligne
+        const text = row.innerText.toLowerCase();
+        
+        if (text.includes(query)) {
+            row.style.display = ""; // Affiche la ligne
+            visibleCount++;
+        } else {
+            row.style.display = "none"; // Cache la ligne
+        }
+    });
+
+    // Mise à jour du compteur de résultats
+    const countSpan = document.getElementById('searchCount');
+    if (query === "") {
+        countSpan.innerText = "";
+    } else {
+        countSpan.innerText = visibleCount + " résultat(s) trouvé(s)";
+    }
+    
+    // Optionnel : Recalculer le total du pied de page uniquement sur les lignes visibles
+    updateVisibleTotal();
+}
+
+// Fonction bonus pour que le total en bas s'adapte à la recherche
+function updateVisibleTotal() {
+    const rows = document.querySelectorAll('#tby tr');
+    let total = 0;
+    
+    rows.forEach(row => {
+        if (row.style.display !== "none") {
+            // On va chercher la cellule du total (colonne 12)
+            const cellTotal = row.querySelector('.col-12');
+            if (cellTotal) {
+                const val = parseFloat(cellTotal.innerText.replace('€', '').trim());
+                if (!isNaN(val)) total += val;
+            }
+        }
+    });
+    
+    document.getElementById('foot_total').innerText = total.toFixed(2) + " €";
+}
     function showToast(message, type = 'success') {
         const container = document.getElementById('toast-container');
         const toast = document.createElement('div');
