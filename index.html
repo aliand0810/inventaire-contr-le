@@ -3,438 +3,518 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Master Catalogue - Filtres par Colonne</title>
+    <title>Catalogue Expert V5 - Pro Edition</title>
     <style>
         :root { 
             --primary: #2563eb; --primary-hover: #1d4ed8;
             --danger: #ef4444; --danger-hover: #dc2626;
             --success: #059669; --success-hover: #047857;
+            --warning: #f59e0b; --info: #0ea5e9;
             --bg: #f8fafc; --surface: #ffffff;
             --text-main: #1e293b; --text-muted: #64748b;
-            --border: #e2e8f0; --border-focus: #93c5fd;
-        }
-        
-        body { font-family: 'Inter', 'Segoe UI', sans-serif; background: var(--bg); color: var(--text-main); margin: 0; padding: 20px; font-size: 13px; }
-        .container { max-width: 1800px; margin: auto; background: var(--surface); padding: 30px; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); }
-        
-        h2 { margin-top: 0; color: var(--text-main); font-size: 24px; border-bottom: 2px solid var(--border); padding-bottom: 15px; margin-bottom: 25px; }
-        
-        .toolbar-group { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
-        .panel { background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid var(--border); flex: 1; min-width: 300px; }
-        .panel-title { font-size: 12px; text-transform: uppercase; font-weight: 700; color: var(--text-muted); margin-bottom: 15px; display: block; letter-spacing: 0.5px; }
-        
-        .grid-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; align-items: end; }
-        input[type="text"], input[type="number"], select { 
-            padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; width: 100%; box-sizing: border-box; transition: 0.2s; outline: none;
-        }
-        input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
-        
-        button { cursor: pointer; padding: 10px 16px; border: none; border-radius: 8px; font-weight: 600; font-size: 13px; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-        .btn-primary { background: var(--primary); color: white; } .btn-primary:hover { background: var(--primary-hover); }
-        .btn-success { background: var(--success); color: white; } .btn-success:hover { background: var(--success-hover); }
-        .btn-danger { background: var(--danger); color: white; } .btn-danger:hover { background: var(--danger-hover); }
-        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); } .btn-outline:hover { background: #f1f5f9; }
-        
-        .table-container { overflow-x: auto; margin-top: 20px; border-radius: 12px; border: 1px solid var(--border); }
-        table { width: 100%; border-collapse: collapse; background: white; white-space: nowrap; }
-        th { background: #f1f5f9; text-align: left; padding: 10px 12px; color: var(--text-muted); text-transform: uppercase; font-size: 11px; font-weight: 700; border-bottom: 2px solid var(--border); vertical-align: top; }
-        td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-        tr:hover { background-color: #f8fafc; }
-        
-        /* Filtres dans l'en-tête (Header Filters) */
-        .filter-header { display: flex; flex-direction: column; gap: 8px; }
-        .filter-input { padding: 5px 8px !important; border-radius: 4px !important; font-size: 11px !important; font-weight: normal; border: 1px solid #cbd5e1; text-transform: none; }
-        
-        .inline-input, .inline-select { background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 6px 8px; font-size: 13px; width: 100%; font-weight: 600; color: var(--text-main); transition: 0.2s; }
-        .inline-input:hover, .inline-select:hover { border-color: #cbd5e1; background: white; }
-        .inline-input:focus, .inline-select:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1); }
-        .inline-select { color: var(--primary); background: #eff6ff; }
-        .inline-select.marge-select { color: #d97706; background: #fffbeb; }
+            --border: #e2e8f0; --panel-bg: #f1f5f9;
 
-        .calc-detail { font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 3px; font-family: monospace; }
-        .val-result { font-weight: 700; font-size: 14px; }
-        .col-total { color: var(--primary); background: #eff6ff; font-weight: 800; }
-        .id-badge { background: var(--text-main); color: white; padding: 3px 8px; border-radius: 6px; font-family: monospace; font-size: 11px; }
-        .selected-row { background-color: #eff6ff !important; border-left: 3px solid var(--primary); }
+            /* Couleurs des colonnes */
+            --c0: rgba(241, 245, 249, 0.6); --c1: rgba(248, 250, 252, 0.6);
+            --c2: rgba(226, 232, 240, 0.5); --c3: rgba(219, 234, 254, 0.5);
+            --c4: rgba(224, 231, 255, 0.5); --c5: rgba(254, 226, 226, 0.5);
+            --c6: rgba(209, 250, 229, 0.5); --c7: rgba(254, 243, 199, 0.5);
+            --c8: rgba(255, 237, 213, 0.5); --c9: rgba(250, 232, 255, 0.5);
+            --c10: rgba(236, 254, 255, 0.5); --c11: rgba(245, 243, 255, 0.5);
+            --c12: rgba(37, 99, 235, 0.1); --c13: rgba(241, 245, 249, 0.6);
+        }
+
+        body.dark-mode {
+            --bg: #0f172a; --surface: #1e293b;
+            --text-main: #f1f5f9; --text-muted: #94a3b8;
+            --border: #334155; --panel-bg: #111827;
+            --c0: rgba(51, 65, 85, 0.3); --c5: rgba(153, 27, 27, 0.2);
+            --c6: rgba(6, 78, 59, 0.2); --c12: rgba(30, 58, 138, 0.4);
+        }
         
-        tfoot tr td { background: var(--text-main); color: white; font-weight: bold; border: none; padding: 18px 12px; }
-        tfoot .col-total { background: var(--primary); color: white; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text-main); margin: 0; padding: 20px; font-size: 13px; transition: background-color 0.3s, color 0.3s; }
+        .container { max-width: 100%; margin: auto; background: var(--surface); padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
         
-        .chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-right: 6px; margin-bottom: 6px; }
-        .chip-tva { background: #dcfce7; color: #166534; }
-        .chip-marge { background: #fef3c7; color: #92400e; }
-        .chip span { margin-left: 6px; cursor: pointer; color: var(--danger); font-size: 14px; line-height: 1; }
+        .header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid var(--border); padding-bottom: 15px; }
+        .toolbar-group { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; align-items: stretch; }
+        
+        .panel { background: var(--panel-bg); padding: 15px; border-radius: 8px; border: 1px solid var(--border); flex: 1; min-width: 280px; }
+        .panel-title { font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; display: block; letter-spacing: 0.5px; }
+        
+        .btn-toggle { background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600; color: var(--text-main); transition: all 0.2s; }
+        .btn-toggle:hover { filter: brightness(0.95); }
+        .btn-toggle.active-vis { background: var(--primary); color: white; border-color: var(--primary); }
+        .btn-toggle.active-bold { border-bottom: 3px solid var(--text-main); font-weight: 800; }
+
+        input, select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; background: var(--surface); color: var(--text-main); font-weight: 500; outline: none; transition: border-color 0.2s; }
+        input:focus, select:focus { border-color: var(--primary); }
+        
+        button { cursor: pointer; padding: 8px 14px; border: none; border-radius: 6px; font-weight: 600; transition: transform 0.1s, filter 0.2s; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+        button:active { transform: scale(0.97); }
+        button:hover { filter: brightness(1.1); }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-info { background: var(--info); color: white; }
+
+        /* Styles spécifiques pour le nouveau tableau de config */
+        .config-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .config-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        .config-table tr:last-child td { border-bottom: none; }
+        .rate-badge { background: var(--text-main); color: var(--surface); padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; margin-right: 4px; display: inline-block; }
+
+        /* Panneau de Focus */
+        .focus-panel { background: var(--primary); color: white; padding: 20px; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3); display: none; margin-bottom: 20px; animation: slideDown 0.3s ease-out; }
+        .focus-panel h3 { margin: 0 0 15px 0; font-size: 24px; font-weight: 900; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; }
+        .focus-grid { display: flex; gap: 30px; font-size: 16px; align-items: center; flex-wrap: wrap; }
+        .focus-item { background: rgba(0,0,0,0.15); padding: 10px 15px; border-radius: 8px; }
+        .focus-item span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; margin-bottom: 4px; }
+        .focus-item strong { font-size: 22px; font-weight: 900; }
+        
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Table principale */
+        .table-container { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); margin-top: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .main-table { width: 100%; border-collapse: collapse; background: var(--surface); min-width: 1300px; }
+        .main-table th { background: var(--panel-bg); text-align: left; padding: 12px; color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid var(--border); letter-spacing: 0.5px; white-space: nowrap; }
+        .main-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 500; }
+        
+        .force-bold { font-weight: 800 !important; color: var(--text-main); }
+        
+        .col-0 { background-color: var(--c0); width: 40px; text-align: center; } 
+        .col-1 { background-color: var(--c1); width: 40px; }
+        .col-2 { background-color: var(--c2); } .col-3 { background-color: var(--c3); }
+        .col-4 { background-color: var(--c4); } .col-5 { background-color: var(--c5); }
+        .col-6 { background-color: var(--c6); } .col-7 { background-color: var(--c7); }
+        .col-8 { background-color: var(--c8); } .col-9 { background-color: var(--c9); }
+        .col-10 { background-color: var(--c10); } .col-11 { background-color: var(--c11); }
+        .col-12 { background-color: var(--c12); } .col-13 { background-color: var(--c13); text-align: center; }
+
+        .main-table tr:hover td { background-color: rgba(0, 0, 0, 0.02); }
+        body.dark-mode .main-table tr:hover td { background-color: rgba(255, 255, 255, 0.02); }
+        .main-table tr.selected td { background-color: rgba(37, 99, 235, 0.1) !important; border-top: 1px solid var(--primary); border-bottom: 1px solid var(--primary); }
+
+        .id-badge { background: var(--text-main); color: var(--surface); padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+        .bulk-zone { background: rgba(37, 99, 235, 0.05); border-color: rgba(37, 99, 235, 0.2); }
+
+        /* Toast Notifications */
+        #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background: var(--text-main); color: var(--surface); padding: 12px 20px; border-radius: 6px; font-weight: 600; font-size: 13px; opacity: 0; transform: translateY(20px); transition: all 0.3s ease; }
+        .toast.show { opacity: 1; transform: translateY(0); }
+        .toast.error { background: var(--danger); }
+        .toast.success { background: var(--success); }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>📁 Catalogue Expert - Filtrage par Colonne</h2>
-
-    <div class="toolbar-group">
-        <div class="panel" style="background: #ecfdf5; border-color: #10b981; flex: 0.5;">
-            <span class="panel-title" style="color: #047857;">📥 Données CSV</span>
-            <div style="display: flex; gap: 10px;">
-                <button class="btn-success" style="flex:1" onclick="exportCSV()">💾 Exporter</button>
-                <button class="btn-primary" style="flex:1" onclick="document.getElementById('csvIn').click()">📂 Importer</button>
-                <input type="file" id="csvIn" style="display:none" accept=".csv" onchange="importCSV(event)">
-            </div>
-        </div>
-
-        <div class="panel" style="flex: 1;">
-            <span class="panel-title">⚙️ Taux Préconfigurés</span>
-            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                <div style="flex: 1; min-width: 200px;">
-                    <div style="display: flex; gap: 5px; margin-bottom: 10px;">
-                        <input type="number" id="new_tva_val" placeholder="Nouvelle TVA %">
-                        <button class="btn-outline" onclick="addParam('tva')">Ajouter</button>
-                    </div>
-                    <div id="tva_list"></div>
-                </div>
-                <div style="flex: 1; min-width: 200px;">
-                    <div style="display: flex; gap: 5px; margin-bottom: 10px;">
-                        <input type="number" id="new_marge_val" placeholder="Nouvelle Marge %">
-                        <button class="btn-outline" onclick="addParam('marge')">Ajouter</button>
-                    </div>
-                    <div id="marge_list"></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="panel" style="background: #fff1f2; border-color: #fecdd3; flex: 1;">
-            <span class="panel-title" style="color: #be185d;">⚡ Action sur la sélection</span>
-            <div class="grid-inputs">
-                <select id="bulk_tva_select"></select>
-                <select id="bulk_marge_select"></select>
-                <input type="number" id="bulk_stock" placeholder="Ajuster Stock">
-                <button class="btn-primary" onclick="applyBulk()">Appliquer</button>
-                <button class="btn-danger" onclick="deleteSelected()">Supprimer</button>
-            </div>
+    <div class="header-flex">
+        <h2 style="margin:0; font-weight: 800; font-size: 1.5rem; color: var(--text-main);">💎 Catalogue V5 <span style="font-weight: 400; color: var(--text-muted);">| Pro Edition</span></h2>
+        <div style="display:flex; gap:10px;">
+            <button onclick="exportCSV()" class="btn-success">📤 Export CSV</button>
+            <button onclick="document.getElementById('csvIn').click()" class="btn-success">📥 Import CSV</button>
+            <button onclick="toggleDarkMode()" class="btn-primary" id="darkBtn">🌙 Mode Nuit</button>
+            <input type="file" id="csvIn" style="display:none" accept=".csv" onchange="importCSV(event)">
         </div>
     </div>
 
-    <div class="panel" style="margin-bottom: 20px;">
-        <span class="panel-title">➕ Ajouter un article manuellement</span>
-        <div class="grid-inputs">
-            <input type="text" id="in_genre" placeholder="Genre (ex: Homme)">
-            <input type="text" id="in_type" placeholder="Type (ex: Pull)">
-            <input type="number" id="in_ht" placeholder="Prix HT €" step="0.01">
-            <input type="number" id="in_stock" placeholder="Quantité Stock">
-            <select id="in_tva_select"></select>
-            <select id="in_marge_select"></select>
-            <button class="btn-primary" onclick="addItem()">Ajouter au tableau</button>
+    <div id="focus_panel" class="focus-panel">
+        </div>
+
+    <div class="toolbar-group">
+        <div class="panel" style="flex: 2;">
+            <span class="panel-title">📝 Nouvel Article</span>
+            <div style="display:flex; gap:8px; margin-bottom: 10px;">
+                <input type="text" id="in_g" placeholder="Genre" style="flex:1">
+                <input type="text" id="in_t" placeholder="Type" style="flex:1">
+            </div>
+            <div style="display:flex; gap:8px;">
+                <input type="number" id="in_h" placeholder="HT €" style="width:80px" min="0" step="0.01">
+                <input type="number" id="in_s" placeholder="Stock" style="width:70px" min="0">
+                <select id="sel_tva" title="TVA"></select>
+                <select id="sel_marge" title="Marge"></select>
+                <button class="btn-primary" onclick="addItem()" style="flex:1; justify-content:center;">AJOUTER</button>
+            </div>
+        </div>
+
+        <div class="panel" style="flex: 2;">
+            <span class="panel-title">⚙️ Table de Configuration & Scission</span>
+            <table class="config-table">
+                <tr>
+                    <td style="width: 120px; font-weight: bold; color: var(--text-muted);">TVA actives :</td>
+                    <td id="list_tva"></td>
+                    <td style="width: 130px;">
+                        <div style="display:flex; gap:5px;">
+                            <input type="number" id="nt" placeholder="+ %" style="width:50px" step="0.1">
+                            <button class="btn-primary" onclick="addRate('tva')" style="padding:4px 8px">+</button>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold; color: var(--text-muted);">Marges actives :</td>
+                    <td id="list_marge"></td>
+                    <td>
+                        <div style="display:flex; gap:5px;">
+                            <input type="number" id="nm" placeholder="+ %" style="width:50px" step="0.1">
+                            <button class="btn-primary" onclick="addRate('marge')" style="padding:4px 8px">+</button>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="font-weight: bold; color: var(--warning);">Diviser ou Multiplier la sélection :</td>
+                    <td>
+                        <div style="display:flex; gap:5px;">
+                            <input type="number" id="split_val" value="2" style="width:50px" min="1" step="0.1">
+                            <button class="btn-warning" onclick="applySplit()" style="padding:4px 8px">Scinder</button>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="toolbar-group">
+        <div class="panel" style="flex: 2.5;">
+            <span class="panel-title">🛠️ Affichage <span style="text-transform:none; font-weight:400;">(Clic : Masquer | Maj+Clic : Gras)</span></span>
+            <div id="controls_zone" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+        </div>
+
+        <div class="panel bulk-zone" style="flex: 2;">
+            <span class="panel-title" style="color:var(--primary)">⚡ Modification Groupée (Sélection)</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <select id="bulk_tva_select"></select>
+                <button class="btn-info" onclick="applyBulk('tv')">TVA</button>
+                <div style="border-left:1px solid var(--border); height:25px; margin:0 5px;"></div>
+                <select id="bulk_marge_select"></select>
+                <button class="btn-info" onclick="applyBulk('ma')">Marge</button>
+            </div>
         </div>
     </div>
 
     <div class="table-container">
-        <table>
-            <thead>
+        <table class="main-table">
+            <thead><tr id="thr"></tr></thead>
+            <tbody id="tby"></tbody>
+            <tfoot>
                 <tr>
-                    <th style="width: 40px; vertical-align: bottom;"><input type="checkbox" onclick="toggleAll(this)"></th>
-                    <th style="width: 50px; text-align: center; vertical-align: bottom;">N°</th>
-                    <th>
-                        <div class="filter-header">
-                            ID
-                            <input type="text" id="f_id" class="filter-input" placeholder="Filtrer ID..." oninput="render()">
-                        </div>
-                    </th>
-                    <th>
-                        <div class="filter-header">
-                            Genre
-                            <input type="text" id="f_genre" class="filter-input" placeholder="Filtrer Genre..." oninput="render()">
-                        </div>
-                    </th>
-                    <th>
-                        <div class="filter-header">
-                            Type
-                            <input type="text" id="f_type" class="filter-input" placeholder="Filtrer Type..." oninput="render()">
-                        </div>
-                    </th>
-                    <th>
-                        <div class="filter-header">
-                            Prix HT
-                            <input type="number" id="f_ht" class="filter-input" placeholder="Max HT €" oninput="render()">
-                        </div>
-                    </th>
-                    <th>
-                        <div class="filter-header">
-                            Stock
-                            <input type="number" id="f_stock" class="filter-input" placeholder="Max Stock" oninput="render()">
-                        </div>
-                    </th>
-                    <th>
-                        <div class="filter-header">
-                            TVA %
-                            <select id="f_tva" class="filter-input" onchange="render()"><option value="">Toutes</option></select>
-                        </div>
-                    </th>
-                    <th style="vertical-align: bottom;">Détail TVA</th>
-                    <th style="vertical-align: bottom;">Total (HT+TVA)</th>
-                    <th>
-                        <div class="filter-header">
-                            Marge %
-                            <select id="f_marge" class="filter-input" onchange="render()"><option value="">Toutes</option></select>
-                        </div>
-                    </th>
-                    <th style="vertical-align: bottom;">TTC Unité</th>
-                    <th class="col-total" style="vertical-align: bottom;">VALEUR TOTALE</th>
-                    <th style="text-align: center; vertical-align: bottom;">Actions</th>
+                    <td id="foot_label" colspan="12" style="text-align:right; font-weight:700; text-transform:uppercase; color: var(--text-muted);">Valeur Totale du Stock :</td>
+                    <td id="foot_total" style="font-size:16px; font-weight:800; background:var(--text-main); color:var(--surface);">0.00 €</td>
+                    <td></td>
                 </tr>
-            </thead>
-            <tbody id="tableBody"></tbody>
-            <tfoot id="tableFooter"></tfoot>
+            </tfoot>
         </table>
+    </div>
+    
+    <div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center;">
+        <button class="btn-danger" onclick="deleteSelected()">🗑️ Supprimer la sélection</button>
     </div>
 </div>
 
+<div id="toast-container"></div>
+
 <script>
-    let inventory = [];
-    let tvaRates = [20, 10, 5.5, 2.1];
-    let margeRates = [10, 20, 30, 50, 70];
+    let inv = [];
+    let tvaR = [20, 10, 5.5, 2.1];
+    let mrgR = [10, 20, 30, 50];
     let nextId = 1001;
+    let hidden = [];
+    let bolded = [5, 6, 12];
 
-    window.onload = () => refreshParams();
+    const cols = [
+        { id: 0, n: `<input type="checkbox" id="selectAll" onchange="toggleSelectAll(this)">` }, 
+        { id: 1, n: "N°" }, { id: 2, n: "ID" },
+        { id: 3, n: "Genre" }, { id: 4, n: "Type" }, { id: 5, n: "Prix HT" },
+        { id: 6, n: "Stock" }, { id: 7, n: "TVA%" }, { id: 8, n: "Mt TVA" },
+        { id: 9, n: "HT+TVA" }, { id: 10, n: "Marge%" }, { id: 11, n: "TTC Un." },
+        { id: 12, n: "TOTAL" }, { id: 13, n: "Actions" }
+    ];
 
-    // ---- GESTION DES PARAMÈTRES ----
-    function addParam(type) {
-        const input = document.getElementById(`new_${type}_val`);
-        const val = parseFloat(input.value);
-        if(!isNaN(val)) {
-            if(type === 'tva' && !tvaRates.includes(val)) tvaRates.push(val);
-            if(type === 'marge' && !margeRates.includes(val)) margeRates.push(val);
-            tvaRates.sort((a,b)=>b-a); margeRates.sort((a,b)=>b-a);
-            refreshParams(); input.value = '';
-        }
-    }
-
-    function removeParam(type, val) {
-        if(type === 'tva') tvaRates = tvaRates.filter(r => r !== val);
-        else margeRates = margeRates.filter(r => r !== val);
-        refreshParams();
-    }
-
-    function refreshParams() {
-        document.getElementById('tva_list').innerHTML = tvaRates.map(r => `<div class="chip chip-tva">${r}% <span onclick="removeParam('tva', ${r})">×</span></div>`).join('');
-        document.getElementById('marge_list').innerHTML = margeRates.map(r => `<div class="chip chip-marge">${r}% <span onclick="removeParam('marge', ${r})">×</span></div>`).join('');
-        
-        const tOpt = tvaRates.map(r => `<option value="${r}">${r}%</option>`).join('');
-        const mOpt = margeRates.map(r => `<option value="${r}">${r}%</option>`).join('');
-        
-        document.getElementById('in_tva_select').innerHTML = tOpt;
-        document.getElementById('in_marge_select').innerHTML = mOpt;
-        
-        document.getElementById('bulk_tva_select').innerHTML = `<option value="">- Forcer TVA -</option>` + tOpt;
-        document.getElementById('bulk_marge_select').innerHTML = `<option value="">- Forcer Marge -</option>` + mOpt;
-        
-        // Màj des filtres d'en-tête de colonne
-        document.getElementById('f_tva').innerHTML = `<option value="">Toutes</option>` + tOpt;
-        document.getElementById('f_marge').innerHTML = `<option value="">Toutes</option>` + mOpt;
-
+    window.onload = () => {
+        initControls();
+        updateSelects();
         render();
+    };
+
+    function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerText = message;
+        container.appendChild(toast);
+        setTimeout(() => toast.classList.add('show'), 10);
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
     }
 
-    // ---- GESTION DU CATALOGUE ----
-    function addItem() {
-        inventory.push({
-            id: nextId++,
-            genre: document.getElementById('in_genre').value || "N/A",
-            type: document.getElementById('in_type').value || "N/A",
-            ht: parseFloat(document.getElementById('in_ht').value) || 0,
-            stock: parseInt(document.getElementById('in_stock').value) || 0,
-            tva: parseFloat(document.getElementById('in_tva_select').value),
-            marge: parseFloat(document.getElementById('in_marge_select').value),
-            selected: false
-        });
-        render();
-        document.getElementById('in_ht').value = '';
-        document.getElementById('in_stock').value = '';
+    function initControls() {
+        const zone = document.getElementById('controls_zone');
+        zone.innerHTML = cols.slice(1).map(c => `
+            <button class="btn-toggle ${hidden.includes(c.id) ? '' : 'active-vis'} ${bolded.includes(c.id) ? 'active-bold' : ''}" 
+                    onclick="handleColClick(event, ${c.id})">
+                ${c.n}
+            </button>
+        `).join('');
     }
 
-    function updateLine(index, field, value) {
-        if(field === 'genre' || field === 'type') {
-            inventory[index][field] = value;
+    function handleColClick(e, id) {
+        if (e.shiftKey) {
+            bolded = bolded.includes(id) ? bolded.filter(i => i !== id) : [...bolded, id];
         } else {
-            inventory[index][field] = parseFloat(value) || 0;
+            hidden = hidden.includes(id) ? hidden.filter(i => i !== id) : [...hidden, id];
         }
+        initControls();
         render();
     }
 
-    function render() {
-        const tbody = document.getElementById('tableBody');
-        const tfoot = document.getElementById('tableFooter');
-        let rowCounter = 0; // 1. Créez le compteur ici
-        // Récupération des valeurs des filtres par colonne
-        const fId = document.getElementById('f_id').value.toLowerCase();
-        const fGenre = document.getElementById('f_genre').value.toLowerCase();
-        const fType = document.getElementById('f_type').value.toLowerCase();
-        const fHtMax = parseFloat(document.getElementById('f_ht').value) || Infinity;
-        const fStockMax = parseFloat(document.getElementById('f_stock').value) || Infinity;
-        const fTva = document.getElementById('f_tva').value;
-        const fMarge = document.getElementById('f_marge').value;
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        const btn = document.getElementById('darkBtn');
+        btn.innerText = document.body.classList.contains('dark-mode') ? "☀️ Mode Jour" : "🌙 Mode Nuit";
+    }
+
+    // --- MISE À JOUR DU TABLEAU DE CONFIGURATION ---
+    function updateSelects() {
+        const createOptions = (arr) => [...arr].sort((a,b)=>b-a).map(r => `<option value="${r}">${r}%</option>`).join('');
+        const createBadges = (arr) => [...arr].sort((a,b)=>b-a).map(r => `<span class="rate-badge">${r}%</span>`).join('');
         
-        tbody.innerHTML = '';
-        let totalHT_G = 0, totalHT_TVA_G = 0, totalGlobal_G = 0;
-
-        inventory.forEach((item, index) => {
-            // Logique de filtrage "Et / Et"
-            const matchId = item.id.toString().includes(fId);
-            const matchGenre = item.genre.toLowerCase().includes(fGenre);
-            const matchType = item.type.toLowerCase().includes(fType);
-            const matchHt = item.ht <= fHtMax;
-            const matchStock = item.stock <= fStockMax;
-            const matchTva = fTva === "" || item.tva.toString() === fTva;
-            const matchMarge = fMarge === "" || item.marge.toString() === fMarge;
-
-            if(matchId && matchGenre && matchType && matchHt && matchStock && matchTva && matchMarge) {
-                rowCounter++; // 2. Incrémentez le compteur pour chaque ligne visible
-                const mtTva = item.ht * (item.tva / 100);
-                const unitTTC_noMarge = item.ht + mtTva;
-                const totalHT_TVA_Stock = unitTTC_noMarge * item.stock;
-                const ttcFinal = unitTTC_noMarge * (1 + item.marge / 100);
-                const totalFinalItem = ttcFinal * item.stock;
-
-                totalHT_G += (item.ht * item.stock);
-                totalHT_TVA_G += totalHT_TVA_Stock;
-                totalGlobal_G += totalFinalItem;
-
-                const row = document.createElement('tr');
-                if(item.selected) row.className = 'selected-row';
-                
-                row.innerHTML = `
-                    <td><input type="checkbox" ${item.selected ? 'checked' : ''} onchange="inventory[${index}].selected=this.checked; render()"></td>
-                    <td class="col-number">${rowCounter}</td> <td><span class="id-badge">${item.id}</span></td>
-                    <td><span class="id-badge">${item.id}</span></td>
-                    <td><input type="text" class="inline-input" value="${item.genre}" onchange="updateLine(${index}, 'genre', this.value)"></td>
-                    <td><input type="text" class="inline-input" value="${item.type}" onchange="updateLine(${index}, 'type', this.value)"></td>
-                    <td><input type="number" class="inline-input" step="0.01" value="${item.ht}" oninput="updateLine(${index}, 'ht', this.value)"></td>
-                    <td><input type="number" class="inline-input" style="max-width:70px; ${item.stock <= 5 ? 'color:red;' : ''}" value="${item.stock}" oninput="updateLine(${index}, 'stock', this.value)"></td>
-                    <td>
-                        <select class="inline-select" onchange="updateLine(${index}, 'tva', this.value)">
-                            ${tvaRates.map(r => `<option value="${r}" ${item.tva === r ? 'selected' : ''}>${r}%</option>`).join('')}
-                        </select>
-                    </td>
-                    <td>
-                        <span class="calc-detail">${item.ht.toFixed(2)} + ${item.tva}% = ${mtTva.toFixed(2)}</span>
-                        <span class="val-result">${unitTTC_noMarge.toFixed(2)} €</span>
-                    </td>
-                    <td>
-                        <span class="calc-detail">(${item.ht.toFixed(2)} + ${item.tva}%) × ${item.stock}</span>
-                        <span class="val-result">${totalHT_TVA_Stock.toFixed(2)} €</span>
-                    </td>
-                    <td>
-                        <select class="inline-select marge-select" onchange="updateLine(${index}, 'marge', this.value)">
-                            ${margeRates.map(r => `<option value="${r}" ${item.marge === r ? 'selected' : ''}>${r}%</option>`).join('')}
-                        </select>
-                    </td>
-                    <td><span class="val-result">${ttcFinal.toFixed(2)} €</span></td>
-                    <td class="col-total"><span class="val-result">${totalFinalItem.toFixed(2)} €</span></td>
-                    <td style="text-align: center;">
-                        <button onclick="deleteItem(${index})" class="btn-danger" style="padding: 6px 10px;" title="Supprimer la ligne">🗑️</button>
-                    </td>
-                `;
-                tbody.appendChild(row);
-            }
-        });
-
-        tfoot.innerHTML = `
-            <tr>
-            <td colspan="5">TOTAL (${rowCounter} ARTICLES)</td>
-                <td colspan="4">SYNTHÈSE DU STOCK FILTRÉ</td>
-                <td colspan="3"></td>
-                <td>${totalHT_TVA_G.toFixed(2)} € (HT+TVA)</td>
-                <td></td>
-                <td></td>
-                <td class="col-total" style="font-size: 16px;">${totalGlobal_G.toFixed(2)} € TTC</td>
-                <td></td>
-            </tr>
-        `;
+        // Menus déroulants
+        document.getElementById('sel_tva').innerHTML = createOptions(tvaR);
+        document.getElementById('sel_marge').innerHTML = createOptions(mrgR);
+        document.getElementById('bulk_tva_select').innerHTML = `<option value="">-- Choix TVA --</option>` + createOptions(tvaR);
+        document.getElementById('bulk_marge_select').innerHTML = `<option value="">-- Choix Marge --</option>` + createOptions(mrgR);
+        
+        // Affichage dans le tableau de config
+        document.getElementById('list_tva').innerHTML = createBadges(tvaR);
+        document.getElementById('list_marge').innerHTML = createBadges(mrgR);
     }
 
-    // ---- ACTIONS GROUPÉES ET SUPPRESSION ----
-    function applyBulk() {
-        const t = document.getElementById('bulk_tva_select').value;
-        const m = document.getElementById('bulk_marge_select').value;
-        const s = document.getElementById('bulk_stock').value;
-        inventory.forEach(i => {
-            if(i.selected) {
-                if(t !== "") i.tva = parseFloat(t);
-                if(m !== "") i.marge = parseFloat(m);
-                if(s !== "") i.stock = parseInt(s);
-            }
+    function addRate(type) {
+        let added = false;
+        if(type === 'tva') {
+            const t = parseFloat(document.getElementById('nt').value);
+            if(t && !tvaR.includes(t)) { tvaR.push(t); added = true; document.getElementById('nt').value = ''; }
+        } else {
+            const m = parseFloat(document.getElementById('nm').value);
+            if(m && !mrgR.includes(m)) { mrgR.push(m); added = true; document.getElementById('nm').value = ''; }
+        }
+        
+        if(added) {
+            updateSelects();
+            showToast("Nouveau taux ajouté avec succès !");
+        }
+    }
+
+    function calculatePrices(item) {
+        const mtTva = item.h * (item.tv / 100);
+        const httva = item.h + mtTva;
+        const ttc = httva * (1 + item.ma / 100);
+        const lineTot = ttc * item.s;
+        return { mtTva, httva, ttc, lineTot };
+    }
+
+    function addItem() {
+        const genre = document.getElementById('in_g').value.trim();
+        const type = document.getElementById('in_t').value.trim();
+        
+        if(!genre || !type) {
+            showToast("Veuillez renseigner le Genre et le Type.", "error");
+            return;
+        }
+
+        inv.push({
+            id: nextId++, g: genre, t: type,
+            h: parseFloat(document.getElementById('in_h').value) || 0,
+            s: parseInt(document.getElementById('in_s').value) || 0,
+            tv: parseFloat(document.getElementById('sel_tva').value),
+            ma: parseFloat(document.getElementById('sel_marge').value),
+            sel: false
         });
+        
+        document.getElementById('in_g').value = '';
+        document.getElementById('in_t').value = '';
+        document.getElementById('in_h').value = '';
+        document.getElementById('in_s').value = '';
+        document.getElementById('in_g').focus();
+        
+        showToast("Article ajouté.");
         render();
     }
 
-    function deleteItem(index) {
-        if(confirm("Êtes-vous sûr de vouloir supprimer cet article ?")) {
-            inventory.splice(index, 1);
-            render();
+    function toggleSelectAll(cb) {
+        const isChecked = cb.checked;
+        inv.forEach(item => item.sel = isChecked);
+        render();
+    }
+
+    function toggleItemSelection(id, isChecked) {
+        const item = inv.find(i => i.id === id);
+        if(item) item.sel = isChecked;
+        
+        const allSelected = inv.length > 0 && inv.every(i => i.sel);
+        document.getElementById('selectAll').checked = allSelected;
+        
+        render();
+    }
+
+    // --- GESTION DU PANNEAU DE FOCUS ---
+    function updateFocusPanel() {
+        const selectedItems = inv.filter(i => i.sel);
+        const focusPanel = document.getElementById('focus_panel');
+
+        if (selectedItems.length === 1) {
+            const item = selectedItems[0];
+            const prices = calculatePrices(item);
+            
+            focusPanel.style.display = 'block';
+            focusPanel.innerHTML = `
+                <h3>🔍 ${item.g} - ${item.t} <span style="font-size:14px; font-weight:normal; opacity:0.8;">(Réf: ${item.id})</span></h3>
+                <div class="focus-grid">
+                    <div class="focus-item"><span>Prix unitaire HT</span><strong>${item.h.toFixed(2)} €</strong></div>
+                    <div class="focus-item"><span>Prix unitaire TTC</span><strong>${prices.ttc.toFixed(2)} €</strong></div>
+                    <div class="focus-item"><span>Quantité en Stock</span><strong>${item.s} unités</strong></div>
+                    <div class="focus-item"><span>TVA appliquée</span><strong>${item.tv}%</strong></div>
+                    <div class="focus-item"><span>Marge appliquée</span><strong>${item.ma}%</strong></div>
+                    <div class="focus-item" style="background: var(--surface); color: var(--primary);">
+                        <span>Valeur Totale TTC de la ligne</span><strong>${prices.lineTot.toFixed(2)} €</strong>
+                    </div>
+                </div>
+            `;
+        } else if (selectedItems.length > 1) {
+            focusPanel.style.display = 'block';
+            focusPanel.innerHTML = `
+                <h3 style="margin:0; border:none; padding:0;">📦 ${selectedItems.length} articles sélectionnés</h3>
+                <p style="margin:10px 0 0 0; opacity:0.9;">Utilisez le panneau "Modification Groupée" ci-dessous pour modifier leur TVA ou Marge en un clic.</p>
+            `;
+        } else {
+            focusPanel.style.display = 'none';
         }
     }
+
+    function applyBulk(type) {
+        const selectId = type === 'tv' ? 'bulk_tva_select' : 'bulk_marge_select';
+        const val = parseFloat(document.getElementById(selectId).value);
+        if(isNaN(val)) return showToast("Veuillez choisir une valeur du menu déroulant.", "error");
+        
+        let count = 0;
+        inv.forEach(item => { if(item.sel) { item[type] = val; count++; } });
+        
+        if(count === 0) showToast("Aucun article sélectionné.", "error");
+        else { showToast(`Mise à jour de ${count} article(s).`); render(); }
+    }
+
+    function applySplit() {
+        const x = parseFloat(document.getElementById('split_val').value) || 2;
+        let count = 0;
+        inv.forEach(i => { if(i.sel) { i.h /= x; i.s *= x; count++; } });
+        
+        if(count === 0) showToast("Aucun article sélectionné.", "error");
+        else { showToast(`Scission appliquée sur ${count} article(s).`); render(); }
+    }
+
+    function deleteItem(id) { inv = inv.filter(i => i.id !== id); render(); }
 
     function deleteSelected() { 
-        if(confirm("Supprimer tous les articles sélectionnés ?")) { 
-            inventory = inventory.filter(i => !i.selected); 
-            render(); 
-        } 
-    }
-
-    function toggleAll(src) { inventory.forEach(i => i.selected = src.checked); render(); }
-
-    function resetFilters() { 
-        document.querySelectorAll('.filter-input').forEach(input => input.value = '');
+        const before = inv.length;
+        inv = inv.filter(i => !i.sel); 
+        const deleted = before - inv.length;
+        if(deleted > 0) {
+            showToast(`${deleted} article(s) supprimé(s).`);
+            document.getElementById('selectAll').checked = false;
+        }
         render(); 
     }
 
-    // ---- IMPORT / EXPORT CSV ----
     function exportCSV() {
-        if(inventory.length === 0) return alert("Le catalogue est vide.");
-        let csvContent = "\uFEFFID;Genre;Type;PrixHT;Stock;TVA;Marge;TotalHT_TVA;Total_Revente_Stock\n";
-        inventory.forEach(i => {
-            const mtTva = i.ht * (i.tva / 100);
-            const totalHT_TVA = ((i.ht + mtTva) * i.stock).toFixed(2);
-            const totalRevente = ((i.ht + mtTva) * (1 + i.marge / 100) * i.stock).toFixed(2);
-            csvContent += `${i.id};${i.genre};${i.type};${i.ht};${i.stock};${i.tva};${i.marge};${totalHT_TVA};${totalRevente}\n`;
-        });
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-        const link = document.createElement("a");
-        link.setAttribute("href", URL.createObjectURL(blob));
-        link.setAttribute("download", `Inventaire_${new Date().toLocaleDateString('fr-FR').replace(/\//g,'-')}.csv`);
-        link.click();
+        if(inv.length === 0) return showToast("Le catalogue est vide.", "error");
+        let csv = "\uFEFFID;Genre;Type;HT;Stock;TVA;Marge\n";
+        inv.forEach(i => csv += `${i.id};${i.g};${i.t};${i.h};${i.s};${i.tv};${i.ma}\n`);
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Catalogue_Export_${new Date().toISOString().split('T')[0]}.csv`;
+        a.click();
     }
 
-    function importCSV(event) {
-        const file = event.target.files[0];
-        if (!file) return;
+    function importCSV(e) {
+        const file = e.target.files[0];
+        if(!file) return;
         const reader = new FileReader();
-        reader.onload = function(e) {
-            const text = e.target.result;
-            const rows = text.split("\n");
-            for (let i = 1; i < rows.length; i++) {
-                const cols = rows[i].split(";");
-                if (cols.length >= 7) {
-                    const id = parseInt(cols[0]) || nextId++;
-                    const tvaVal = parseFloat(cols[5]) || 0;
-                    const margeVal = parseFloat(cols[6]) || 0;
-                    
-                    if (!tvaRates.includes(tvaVal)) tvaRates.push(tvaVal);
-                    if (!margeRates.includes(margeVal)) margeRates.push(margeVal);
-
-                    inventory.push({ 
-                        id, genre: cols[1], type: cols[2], 
-                        ht: parseFloat(cols[3]) || 0, stock: parseInt(cols[4]) || 0, 
-                        tva: tvaVal, marge: margeVal, selected: false 
-                    });
-                    if(id >= nextId) nextId = id + 1;
+        reader.onload = (event) => {
+            const rows = event.target.result.split("\n").slice(1);
+            let count = 0;
+            rows.forEach(r => {
+                if(!r.trim()) return;
+                const c = r.split(";");
+                if(c.length >= 6) {
+                    const tv = parseFloat(c[5]) || 20;
+                    const ma = parseFloat(c[6]) || 20;
+                    if(!tvaR.includes(tv)) tvaR.push(tv);
+                    if(!mrgR.includes(ma)) mrgR.push(ma);
+                    inv.push({ id: parseInt(c[0]) || nextId++, g: c[1], t: c[2], h: parseFloat(c[3]) || 0, s: parseInt(c[4]) || 0, tv, ma, sel: false });
+                    count++;
                 }
-            }
-            tvaRates.sort((a,b)=>b-a); margeRates.sort((a,b)=>b-a);
-            refreshParams();
-            event.target.value = '';
+            });
+            updateSelects();
+            render();
+            showToast(`${count} article(s) importé(s).`);
+            document.getElementById('csvIn').value = '';
         };
         reader.readAsText(file);
     }
 
+    function render() {
+        document.getElementById('thr').innerHTML = cols.map(c => hidden.includes(c.id) ? '' : `<th class="col-${c.id}">${c.n}</th>`).join('');
+        const tby = document.getElementById('tby');
+        tby.innerHTML = '';
+        let totalVal = 0;
+
+        inv.forEach((item, index) => {
+            const prices = calculatePrices(item);
+            totalVal += prices.lineTot;
+
+            const row = document.createElement('tr');
+            if(item.sel) row.className = 'selected';
+
+            const cellData = [
+                `<input type="checkbox" ${item.sel ? 'checked' : ''} onchange="toggleItemSelection(${item.id}, this.checked)">`,
+                index + 1,
+                `<span class="id-badge">${item.id}</span>`,
+                item.g, item.t,
+                `${item.h.toFixed(2)} €`,
+                item.s,
+                `${item.tv}%`,
+                `${prices.mtTva.toFixed(2)} €`,
+                `${prices.httva.toFixed(2)} €`,
+                `${item.ma}%`,
+                `${prices.ttc.toFixed(2)} €`,
+                `${prices.lineTot.toFixed(2)} €`,
+                `<button onclick="deleteItem(${item.id})" class="btn-danger" style="padding:6px 10px;" title="Supprimer">🗑️</button>`
+            ];
+
+            let htmlContent = '';
+            cellData.forEach((content, i) => {
+                if (hidden.includes(i)) return;
+                const isBold = bolded.includes(i) ? 'force-bold' : '';
+                htmlContent += `<td class="col-${i} ${isBold}" onclick="if(${i}!==0 && ${i}!==13) toggleItemSelection(${item.id}, !${item.sel})" style="cursor:pointer;">${content}</td>`;
+            });
+
+            row.innerHTML = htmlContent;
+            tby.appendChild(row);
+        });
+
+        document.getElementById('foot_total').innerText = totalVal.toFixed(2) + " €";
+        document.getElementById('foot_label').colSpan = cols.length - hidden.length - 2;
+        
+        const allSelected = inv.length > 0 && inv.every(i => i.sel);
+        const masterCb = document.getElementById('selectAll');
+        if(masterCb) masterCb.checked = allSelected;
+
+        // Met à jour le panneau de focus à chaque rendu
+        updateFocusPanel();
+    }
 </script>
 
 </body>
