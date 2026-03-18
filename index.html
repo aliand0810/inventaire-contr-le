@@ -31,7 +31,19 @@
             --c0: rgba(51, 65, 85, 0.3); --c5: rgba(153, 27, 27, 0.2);
             --c6: rgba(6, 78, 59, 0.2); --c12: rgba(30, 58, 138, 0.4);
         }
-        
+        /* Style pour la ligne spécifique dans le tableau de config */
+.highlight-important {
+    font-weight: 900 !important; /* Gras maximum */
+    color: #1e293b; /* Couleur sombre pour contraste */
+    font-size: 13px; /* Légèrement plus grand */
+    text-transform: uppercase; /* Tout en majuscule pour l'importance */
+    letter-spacing: 0.5px;
+}
+
+/* Optionnel : petite icône d'alerte à côté */
+.highlight-important::before {
+    content: "⚠️ ";
+}
         body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text-main); margin: 0; padding: 20px; font-size: 13px; transition: background-color 0.3s, color 0.3s; }
         .container { max-width: 100%; margin: auto; background: var(--surface); padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
         
@@ -162,14 +174,16 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="2" style="font-weight: bold; color: var(--warning);">Diviser ou Multiplier la sélection :</td>
-                    <td>
-                        <div style="display:flex; gap:5px;">
-                            <input type="number" id="split_val" value="2" style="width:50px" min="1" step="0.1">
-                            <button class="btn-warning" onclick="applySplit()" style="padding:4px 8px">Scinder</button>
-                        </div>
-                    </td>
-                </tr>
+    <td colspan="2" class="highlight-important" style="color: var(--warning);">
+        Diviser ou Multiplier la sélection :
+    </td>
+    <td>
+        <div style="display:flex; gap:5px;">
+            <input type="number" id="split_val" value="2" style="width:50px; font-weight:bold;" min="1" step="0.1">
+            <button class="btn-warning" onclick="applySplit()" style="padding:4px 8px; font-weight:800;">SCINDER</button>
+        </div>
+    </td>
+</tr>
             </table>
         </div>
     </div>
