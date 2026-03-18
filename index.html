@@ -23,7 +23,23 @@
             --c10: rgba(236, 254, 255, 0.5); --c11: rgba(245, 243, 255, 0.5);
             --c12: rgba(37, 99, 235, 0.1); --c13: rgba(241, 245, 249, 0.6);
         }
+/* Effet de balayage lumineux */
+.btn-import::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 20%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(30deg);
+    transition: none;
+}
 
+.btn-import:hover::after {
+    left: 120%;
+    transition: all 0.7s ease;
+}
         body.dark-mode {
             --bg: #0f172a; --surface: #1e293b;
             --text-main: #f1f5f9; --text-muted: #94a3b8;
@@ -39,7 +55,36 @@
     text-transform: uppercase; /* Tout en majuscule pour l'importance */
     letter-spacing: 0.5px;
 }
+/* Style du bouton Import avec effets avancés */
+.btn-import {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+    color: white !important;
+    border: 1px solid #4338ca !important;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3); /* Effet de lueur bleue */
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease !important;
+}
 
+.btn-import:hover {
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5); /* Lueur plus forte au survol */
+    transform: translateY(-2px); /* Soulèvement */
+}
+
+/* Animation de l'icône à l'intérieur du bouton */
+.btn-import span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.btn-import:hover span {
+    animation: bounce 0.5s infinite alternate; /* L'icône rebondit */
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-3px); }
+}
 /* Optionnel : petite icône d'alerte à côté */
 .highlight-important::before {
     content: "⚠️ ";
@@ -125,7 +170,9 @@
         <h2 style="margin:0; font-weight: 800; font-size: 1.5rem; color: var(--text-main);">💎 Catalogue V5 <span style="font-weight: 400; color: var(--text-muted);">| Pro Edition</span></h2>
         <div style="display:flex; gap:10px;">
             <button onclick="exportCSV()" class="btn-success">📤 Export CSV</button>
-            <button onclick="document.getElementById('csvIn').click()" class="btn-success">📥 Import CSV</button>
+            <button onclick="document.getElementById('csvIn').click()" class="btn-import">
+    <span>📥</span> Import CSV
+</button>
             <button onclick="toggleDarkMode()" class="btn-primary" id="darkBtn">🌙 Mode Nuit</button>
             <input type="file" id="csvIn" style="display:none" accept=".csv" onchange="importCSV(event)">
         </div>
