@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catalogue Expert V5 - Pro Edition</title>
+    <title>Catalogue Expert V6 - Pro Edition</title>
     <style>
         :root { 
             --primary: #2563eb; --primary-hover: #1d4ed8;
@@ -13,235 +13,200 @@
             --bg: #f8fafc; --surface: #ffffff;
             --text-main: #1e293b; --text-muted: #64748b;
             --border: #e2e8f0; --panel-bg: #f1f5f9;
-
-            /* Couleurs des colonnes */
-            --c0: rgba(241, 245, 249, 0.6); --c1: rgba(248, 250, 252, 0.6);
-            --c2: rgba(226, 232, 240, 0.5); --c3: rgba(219, 234, 254, 0.5);
-            --c4: rgba(224, 231, 255, 0.5); --c5: rgba(254, 226, 226, 0.5);
-            --c6: rgba(209, 250, 229, 0.5); --c7: rgba(254, 243, 199, 0.5);
-            --c8: rgba(255, 237, 213, 0.5); --c9: rgba(250, 232, 255, 0.5);
-            --c10: rgba(236, 254, 255, 0.5); --c11: rgba(245, 243, 255, 0.5);
-            --c12: rgba(37, 99, 235, 0.1); --c13: rgba(241, 245, 249, 0.6);
+            --c0: rgba(241,245,249,0.6); --c1: rgba(248,250,252,0.6);
+            --c2: rgba(226,232,240,0.5); --c3: rgba(219,234,254,0.5);
+            --c4: rgba(224,231,255,0.5); --c5: rgba(254,226,226,0.5);
+            --c6: rgba(209,250,229,0.5); --c7: rgba(254,243,199,0.5);
+            --c8: rgba(255,237,213,0.5); --c9: rgba(250,232,255,0.5);
+            --c10: rgba(236,254,255,0.5); --c11: rgba(245,243,255,0.5);
+            --c12: rgba(37,99,235,0.1);  --c13: rgba(241,245,249,0.6);
         }
-/* Effet de balayage lumineux */
-.btn-import::after {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -60%;
-    width: 20%;
-    height: 200%;
-    background: rgba(255, 255, 255, 0.2);
-    transform: rotate(30deg);
-    transition: none;
-}
+        .btn-import::after { content:''; position:absolute; top:-50%; left:-60%; width:20%; height:200%; background:rgba(255,255,255,0.2); transform:rotate(30deg); transition:none; }
+        .btn-import:hover::after { left:120%; transition:all 0.7s ease; }
 
-.btn-import:hover::after {
-    left: 120%;
-    transition: all 0.7s ease;
-}
         body.dark-mode {
-            --bg: #0f172a; --surface: #1e293b;
-            --text-main: #f1f5f9; --text-muted: #94a3b8;
-            --border: #334155; --panel-bg: #111827;
-            --c0: rgba(51, 65, 85, 0.3); --c5: rgba(153, 27, 27, 0.2);
-            --c6: rgba(6, 78, 59, 0.2); --c12: rgba(30, 58, 138, 0.4);
+            --bg:#0f172a; --surface:#1e293b; --text-main:#f1f5f9; --text-muted:#94a3b8;
+            --border:#334155; --panel-bg:#111827;
+            --c0:rgba(51,65,85,0.3); --c5:rgba(153,27,27,0.2); --c6:rgba(6,78,59,0.2); --c12:rgba(30,58,138,0.4);
         }
-        /* Style pour la ligne spécifique dans le tableau de config */
-.highlight-important {
-    font-weight: 900 !important; /* Gras maximum */
-    color: #1e293b; /* Couleur sombre pour contraste */
-    font-size: 13px; /* Légèrement plus grand */
-    text-transform: uppercase; /* Tout en majuscule pour l'importance */
-    letter-spacing: 0.5px;
-}
-/* Style du bouton Import avec effets avancés */
-.btn-import {
-    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
-    color: white !important;
-    border: 1px solid #4338ca !important;
-    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3); /* Effet de lueur bleue */
-    position: relative;
-    overflow: hidden;
-    transition: all 0.3s ease !important;
-}
+        .highlight-important { font-weight:900!important; color:#1e293b; font-size:13px; text-transform:uppercase; letter-spacing:.5px; }
+        .highlight-important::before { content:"⚠️ "; }
 
-.btn-import:hover {
-    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5); /* Lueur plus forte au survol */
-    transform: translateY(-2px); /* Soulèvement */
-}
+        .btn-import { background:linear-gradient(135deg,#6366f1,#4f46e5)!important; color:white!important; border:1px solid #4338ca!important; box-shadow:0 4px 15px rgba(99,102,241,0.3); position:relative; overflow:hidden; transition:all 0.3s ease!important; }
+        .btn-import:hover { box-shadow:0 6px 20px rgba(99,102,241,0.5); transform:translateY(-2px); }
+        .btn-import span { display:inline-block; transition:transform 0.3s ease; }
+        .btn-import:hover span { animation:bounce 0.5s infinite alternate; }
+        @keyframes bounce { from{transform:translateY(0)} to{transform:translateY(-3px)} }
 
-/* Animation de l'icône à l'intérieur du bouton */
-.btn-import span {
-    display: inline-block;
-    transition: transform 0.3s ease;
-}
+        body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text-main); margin:0; padding:20px; font-size:13px; transition:background-color .3s,color .3s; }
+        .container { max-width:100%; margin:auto; background:var(--surface); padding:25px; border-radius:12px; box-shadow:0 4px 6px -1px rgba(0,0,0,.1); }
+        .header-flex { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:2px solid var(--border); padding-bottom:15px; }
+        .toolbar-group { display:flex; gap:15px; margin-bottom:20px; flex-wrap:wrap; align-items:stretch; }
+        .panel { background:var(--panel-bg); padding:15px; border-radius:8px; border:1px solid var(--border); flex:1; min-width:280px; }
+        .panel-title { font-size:11px; text-transform:uppercase; font-weight:700; color:var(--text-muted); margin-bottom:12px; display:block; letter-spacing:.5px; }
 
-.btn-import:hover span {
-    animation: bounce 0.5s infinite alternate; /* L'icône rebondit */
-}
+        /* Boutons contrôles colonnes – draggables */
+        .btn-toggle { background:var(--surface); border:1px solid var(--border); padding:6px 12px; border-radius:6px; cursor:grab; font-size:11px; font-weight:600; color:var(--text-main); transition:all .2s; user-select:none; }
+        .btn-toggle:hover { filter:brightness(.95); }
+        .btn-toggle.active-vis { background:var(--primary); color:white; border-color:var(--primary); }
+        .btn-toggle.active-bold { border-bottom:3px solid var(--text-main); font-weight:800; }
+        .btn-toggle.btn-dragging { opacity:.35; transform:scale(.95); }
+        .btn-toggle.btn-drag-over { box-shadow:-3px 0 0 var(--primary); background:rgba(37,99,235,.12); border-color:var(--primary); }
 
-@keyframes bounce {
-    from { transform: translateY(0); }
-    to { transform: translateY(-3px); }
-}
-/* Optionnel : petite icône d'alerte à côté */
-.highlight-important::before {
-    content: "⚠️ ";
-}
-        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text-main); margin: 0; padding: 20px; font-size: 13px; transition: background-color 0.3s, color 0.3s; }
-        .container { max-width: 100%; margin: auto; background: var(--surface); padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-        
-        .header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid var(--border); padding-bottom: 15px; }
-        .toolbar-group { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; align-items: stretch; }
-        
-        .panel { background: var(--panel-bg); padding: 15px; border-radius: 8px; border: 1px solid var(--border); flex: 1; min-width: 280px; }
-        .panel-title { font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; display: block; letter-spacing: 0.5px; }
-        
-        .btn-toggle { background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600; color: var(--text-main); transition: all 0.2s; }
-        .btn-toggle:hover { filter: brightness(0.95); }
-        .btn-toggle.active-vis { background: var(--primary); color: white; border-color: var(--primary); }
-        .btn-toggle.active-bold { border-bottom: 3px solid var(--text-main); font-weight: 800; }
+        input,select { padding:8px 10px; border:1px solid var(--border); border-radius:6px; font-size:12px; background:var(--surface); color:var(--text-main); font-weight:500; outline:none; transition:border-color .2s; }
+        input:focus,select:focus { border-color:var(--primary); }
+        button { cursor:pointer; padding:8px 14px; border:none; border-radius:6px; font-weight:600; transition:transform .1s,filter .2s; font-size:12px; display:inline-flex; align-items:center; gap:6px; }
+        button:active { transform:scale(.97); }
+        button:hover { filter:brightness(1.1); }
+        .btn-primary { background:var(--primary); color:white; }
+        .btn-success { background:var(--success); color:white; }
+        .btn-warning { background:var(--warning); color:white; }
+        .btn-danger  { background:var(--danger); color:white; }
+        .btn-info    { background:var(--info); color:white; }
+        .btn-neutral { background:var(--panel-bg); color:var(--text-muted); border:1px solid var(--border); font-size:11px; padding:5px 10px; }
 
-        input, select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; background: var(--surface); color: var(--text-main); font-weight: 500; outline: none; transition: border-color 0.2s; }
-        input:focus, select:focus { border-color: var(--primary); }
-        
-        button { cursor: pointer; padding: 8px 14px; border: none; border-radius: 6px; font-weight: 600; transition: transform 0.1s, filter 0.2s; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
-        button:active { transform: scale(0.97); }
-        button:hover { filter: brightness(1.1); }
-        .btn-primary { background: var(--primary); color: white; }
-        .btn-success { background: var(--success); color: white; }
-        .btn-warning { background: var(--warning); color: white; }
-        .btn-danger { background: var(--danger); color: white; }
-        .btn-info { background: var(--info); color: white; }
+        .config-table { width:100%; border-collapse:collapse; font-size:12px; }
+        .config-table td { padding:6px 8px; border-bottom:1px solid var(--border); vertical-align:middle; }
+        .config-table tr:last-child td { border-bottom:none; }
+        .rate-badge { background:var(--text-main); color:var(--surface); padding:2px 6px; border-radius:4px; font-size:10px; font-weight:bold; margin-right:4px; display:inline-block; }
 
-        /* Styles spécifiques pour le nouveau tableau de config */
-        .config-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-        .config-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-        .config-table tr:last-child td { border-bottom: none; }
-        .rate-badge { background: var(--text-main); color: var(--surface); padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; margin-right: 4px; display: inline-block; }
+        .focus-panel { background:var(--primary); color:white; padding:20px; border-radius:12px; box-shadow:0 10px 15px -3px rgba(37,99,235,.3); display:none; margin-bottom:20px; animation:slideDown .3s ease-out; }
+        .focus-panel h3 { margin:0 0 15px 0; font-size:24px; font-weight:900; border-bottom:1px solid rgba(255,255,255,.2); padding-bottom:10px; }
+        .focus-grid { display:flex; gap:30px; font-size:16px; align-items:center; flex-wrap:wrap; }
+        .focus-item { background:rgba(0,0,0,.15); padding:10px 15px; border-radius:8px; }
+        .focus-item span { display:block; font-size:11px; text-transform:uppercase; letter-spacing:1px; opacity:.8; margin-bottom:4px; }
+        .focus-item strong { font-size:22px; font-weight:900; }
+        @keyframes slideDown { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
 
-        /* Panneau de Focus */
-        .focus-panel { background: var(--primary); color: white; padding: 20px; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3); display: none; margin-bottom: 20px; animation: slideDown 0.3s ease-out; }
-        .focus-panel h3 { margin: 0 0 15px 0; font-size: 24px; font-weight: 900; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; }
-        .focus-grid { display: flex; gap: 30px; font-size: 16px; align-items: center; flex-wrap: wrap; }
-        .focus-item { background: rgba(0,0,0,0.15); padding: 10px 15px; border-radius: 8px; }
-        .focus-item span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; margin-bottom: 4px; }
-        .focus-item strong { font-size: 22px; font-weight: 900; }
-        
-        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        /* ─── Table principale ─── */
+        .table-container { overflow-x:auto; border-radius:8px; border:1px solid var(--border); margin-top:15px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+        .main-table { border-collapse:collapse; background:var(--surface); table-layout:fixed; }
 
-        /* Table principale */
-        .table-container { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); margin-top: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-        .main-table { width: 100%; border-collapse: collapse; background: var(--surface); min-width: 1300px; }
-        .main-table th { background: var(--panel-bg); text-align: left; padding: 12px; color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid var(--border); letter-spacing: 0.5px; white-space: nowrap; }
-        .main-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 500; }
-        
-        .force-bold { font-weight: 800 !important; color: var(--text-main); }
-        
-        .col-0 { background-color: var(--c0); width: 40px; text-align: center; } 
-        .col-1 { background-color: var(--c1); width: 40px; }
-        .col-2 { background-color: var(--c2); } .col-3 { background-color: var(--c3); }
-        .col-4 { background-color: var(--c4); } .col-5 { background-color: var(--c5); }
-        .col-6 { background-color: var(--c6); } .col-7 { background-color: var(--c7); }
-        .col-8 { background-color: var(--c8); } .col-9 { background-color: var(--c9); }
-        .col-10 { background-color: var(--c10); } .col-11 { background-color: var(--c11); }
-        .col-12 { background-color: var(--c12); } .col-13 { background-color: var(--c13); text-align: center; }
+        /* En-têtes draggables & redimensionnables */
+        .main-table th {
+            background:var(--panel-bg); text-align:left; padding:12px 18px 12px 10px;
+            color:var(--text-muted); font-size:11px; font-weight:700; text-transform:uppercase;
+            border-bottom:2px solid var(--border); letter-spacing:.5px; white-space:nowrap;
+            position:relative; cursor:grab; user-select:none; overflow:hidden;
+            transition:background .15s, box-shadow .15s;
+        }
+        .main-table th:active { cursor:grabbing; }
+        .main-table th.col-0 { cursor:default; }
+        .main-table th.col-dragging { opacity:.35; background:rgba(37,99,235,.15)!important; }
+        .main-table th.col-drag-over { background:rgba(37,99,235,.1)!important; box-shadow:inset 3px 0 0 var(--primary)!important; }
 
-        .main-table tr:hover td { background-color: rgba(0, 0, 0, 0.02); }
-        body.dark-mode .main-table tr:hover td { background-color: rgba(255, 255, 255, 0.02); }
-        .main-table tr.selected td { background-color: rgba(37, 99, 235, 0.1) !important; border-top: 1px solid var(--primary); border-bottom: 1px solid var(--primary); }
+        /* Poignée de redimensionnement */
+        .resize-handle {
+            position:absolute; top:0; right:0;
+            width:7px; height:100%;
+            cursor:col-resize; background:transparent; z-index:20;
+            transition:background .2s;
+        }
+        .resize-handle:hover { background:rgba(37,99,235,.4); }
+        .resize-handle.resizing { background:var(--primary); }
 
-        .id-badge { background: var(--text-main); color: var(--surface); padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; }
-        .bulk-zone { background: rgba(37, 99, 235, 0.05); border-color: rgba(37, 99, 235, 0.2); }
+        .main-table td { padding:10px 12px; border-bottom:1px solid var(--border); font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .force-bold { font-weight:800!important; color:var(--text-main); }
 
-        /* Toast Notifications */
-        #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
-        .toast { background: var(--text-main); color: var(--surface); padding: 12px 20px; border-radius: 6px; font-weight: 600; font-size: 13px; opacity: 0; transform: translateY(20px); transition: all 0.3s ease; }
-        .toast.show { opacity: 1; transform: translateY(0); }
-        .toast.error { background: var(--danger); }
-        .toast.success { background: var(--success); }
+        .col-0  { background-color:var(--c0);  text-align:center; }
+        .col-1  { background-color:var(--c1); }
+        .col-2  { background-color:var(--c2); } .col-3  { background-color:var(--c3); }
+        .col-4  { background-color:var(--c4); } .col-5  { background-color:var(--c5); }
+        .col-6  { background-color:var(--c6); } .col-7  { background-color:var(--c7); }
+        .col-8  { background-color:var(--c8); } .col-9  { background-color:var(--c9); }
+        .col-10 { background-color:var(--c10);} .col-11 { background-color:var(--c11);}
+        .col-12 { background-color:var(--c12);} .col-13 { background-color:var(--c13); text-align:center; }
+
+        .main-table tr:hover td { background-color:rgba(0,0,0,.02); }
+        body.dark-mode .main-table tr:hover td { background-color:rgba(255,255,255,.02); }
+        .main-table tr.selected td { background-color:rgba(37,99,235,.1)!important; border-top:1px solid var(--primary); border-bottom:1px solid var(--primary); }
+
+        .id-badge { background:var(--text-main); color:var(--surface); padding:2px 6px; border-radius:4px; font-size:11px; font-weight:700; }
+        .bulk-zone { background:rgba(37,99,235,.05); border-color:rgba(37,99,235,.2); }
+        .v-badge { background:linear-gradient(135deg,#6366f1,#2563eb); color:white; font-size:10px; font-weight:800; padding:2px 8px; border-radius:20px; vertical-align:middle; margin-left:6px; }
+
+        #toast-container { position:fixed; bottom:20px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:10px; }
+        .toast { background:var(--text-main); color:var(--surface); padding:12px 20px; border-radius:6px; font-weight:600; font-size:13px; opacity:0; transform:translateY(20px); transition:all .3s ease; }
+        .toast.show { opacity:1; transform:translateY(0); }
+        .toast.error   { background:var(--danger); }
+        .toast.success { background:var(--success); }
+
+        /* Curseur global pendant resize */
+        body.col-resizing, body.col-resizing * { cursor:col-resize!important; user-select:none!important; }
     </style>
 </head>
 <body>
 
 <div class="container">
     <div class="header-flex">
-        <h2 style="margin:0; font-weight: 800; font-size: 1.5rem; color: var(--text-main);">💎 Catalogue V5 <span style="font-weight: 400; color: var(--text-muted);">| Pro Edition</span></h2>
+        <h2 style="margin:0; font-weight:800; font-size:1.5rem; color:var(--text-main);">
+            💎 Catalogue <span class="v-badge">V6</span>
+            <span style="font-weight:400; color:var(--text-muted); font-size:1rem;">| Pro Edition</span>
+        </h2>
         <div style="display:flex; gap:10px;">
             <button onclick="exportCSV()" class="btn-success">📤 Export CSV</button>
             <button onclick="document.getElementById('csvIn').click()" class="btn-import">
-    <span>📥</span> Import CSV
-</button>
+                <span>📥</span> Import CSV
+            </button>
             <button onclick="toggleDarkMode()" class="btn-primary" id="darkBtn">🌙 Mode Nuit</button>
             <input type="file" id="csvIn" style="display:none" accept=".csv" onchange="importCSV(event)">
         </div>
     </div>
 
-    <div id="focus_panel" class="focus-panel">
-        </div>
+    <div id="focus_panel" class="focus-panel"></div>
 
     <div class="toolbar-group">
-        <div class="panel" style="flex: 2;">
+        <div class="panel" style="flex:2;">
             <span class="panel-title">📝 Nouvel Article</span>
-            <div style="display:flex; gap:8px; margin-bottom: 10px;">
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
                 <input type="text" id="in_g" placeholder="Genre" style="flex:1">
-                <input type="text" id="in_t" placeholder="Type" style="flex:1">
+                <input type="text" id="in_t" placeholder="Type"  style="flex:1">
             </div>
             <div style="display:flex; gap:8px;">
                 <input type="number" id="in_h" placeholder="HT €" style="width:80px" min="0" step="0.01">
                 <input type="number" id="in_s" placeholder="Stock" style="width:70px" min="0">
-                <select id="sel_tva" title="TVA"></select>
+                <select id="sel_tva"   title="TVA"></select>
                 <select id="sel_marge" title="Marge"></select>
                 <button class="btn-primary" onclick="addItem()" style="flex:1; justify-content:center;">AJOUTER</button>
             </div>
         </div>
 
-        <div class="panel" style="flex: 2;">
-            <span class="panel-title">⚙️ Table de Configuration & Scission</span>
+        <div class="panel" style="flex:2;">
+            <span class="panel-title">⚙️ Table de Configuration &amp; Scission</span>
             <table class="config-table">
                 <tr>
-                    <td style="width: 120px; font-weight: bold; color: var(--text-muted);">TVA actives :</td>
+                    <td style="width:120px; font-weight:bold; color:var(--text-muted);">TVA actives :</td>
                     <td id="list_tva"></td>
-                    <td style="width: 130px;">
-                        <div style="display:flex; gap:5px;">
-                            <input type="number" id="nt" placeholder="+ %" style="width:50px" step="0.1">
-                            <button class="btn-primary" onclick="addRate('tva')" style="padding:4px 8px">+</button>
-                        </div>
-                    </td>
+                    <td style="width:130px;"><div style="display:flex; gap:5px;"><input type="number" id="nt" placeholder="+ %" style="width:50px" step="0.1"><button class="btn-primary" onclick="addRate('tva')" style="padding:4px 8px">+</button></div></td>
                 </tr>
                 <tr>
-                    <td style="font-weight: bold; color: var(--text-muted);">Marges actives :</td>
+                    <td style="font-weight:bold; color:var(--text-muted);">Marges actives :</td>
                     <td id="list_marge"></td>
-                    <td>
-                        <div style="display:flex; gap:5px;">
-                            <input type="number" id="nm" placeholder="+ %" style="width:50px" step="0.1">
-                            <button class="btn-primary" onclick="addRate('marge')" style="padding:4px 8px">+</button>
-                        </div>
-                    </td>
+                    <td><div style="display:flex; gap:5px;"><input type="number" id="nm" placeholder="+ %" style="width:50px" step="0.1"><button class="btn-primary" onclick="addRate('marge')" style="padding:4px 8px">+</button></div></td>
                 </tr>
                 <tr>
-    <td colspan="2" class="highlight-important" style="color: var(--warning);">
-        Diviser ou Multiplier la sélection :
-    </td>
-    <td>
-        <div style="display:flex; gap:5px;">
-            <input type="number" id="split_val" value="2" style="width:50px; font-weight:bold;" min="1" step="0.1">
-            <button class="btn-warning" onclick="applySplit()" style="padding:4px 8px; font-weight:800;">SCINDER</button>
-        </div>
-    </td>
-</tr>
+                    <td colspan="2" class="highlight-important" style="color:var(--warning);">Diviser ou Multiplier la sélection :</td>
+                    <td><div style="display:flex; gap:5px;"><input type="number" id="split_val" value="2" style="width:50px; font-weight:bold;" min="1" step="0.1"><button class="btn-warning" onclick="applySplit()" style="padding:4px 8px; font-weight:800;">SCINDER</button></div></td>
+                </tr>
             </table>
         </div>
     </div>
 
     <div class="toolbar-group">
-        <div class="panel" style="flex: 2.5;">
-            <span class="panel-title">🛠️ Affichage <span style="text-transform:none; font-weight:400;">(Clic : Masquer | Maj+Clic : Gras)</span></span>
+        <div class="panel" style="flex:2.5;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span class="panel-title" style="margin-bottom:0;">
+                    🛠️ Colonnes
+                    <span style="text-transform:none; font-weight:400; font-size:10px;">
+                        &nbsp;· Clic : Masquer &nbsp;· Maj+Clic : Gras &nbsp;· <b>⠿ Glisser : Réordonner</b>
+                    </span>
+                </span>
+                <button class="btn-neutral" onclick="resetColOrder()" title="Réinitialiser l'ordre et la taille des colonnes">↺ Réinitialiser</button>
+            </div>
             <div id="controls_zone" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
         </div>
 
-        <div class="panel bulk-zone" style="flex: 2;">
+        <div class="panel bulk-zone" style="flex:2;">
             <span class="panel-title" style="color:var(--primary)">⚡ Modification Groupée (Sélection)</span>
             <div style="display:flex; gap:8px; align-items:center;">
                 <select id="bulk_tva_select"></select>
@@ -252,29 +217,30 @@
             </div>
         </div>
     </div>
-<div class="panel" style="margin-bottom: 15px; background: var(--surface); border: 2px solid var(--primary);">
-    <span class="panel-title" style="color: var(--primary);">🔍 Recherche Dynamique</span>
-    <div style="display: flex; gap: 10px; align-items: center;">
-        <input type="text" id="mainSearch" placeholder="Rechercher un genre, un type, un ID..." 
-               style="flex: 1; padding: 12px; font-size: 14px; border-radius: 8px;"
-               onkeyup="filterTable()">
-        <span id="searchCount" style="font-weight: bold; color: var(--text-muted); font-size: 12px;"></span>
+
+    <div class="panel" style="margin-bottom:15px; background:var(--surface); border:2px solid var(--primary);">
+        <span class="panel-title" style="color:var(--primary);">🔍 Recherche Dynamique</span>
+        <div style="display:flex; gap:10px; align-items:center;">
+            <input type="text" id="mainSearch" placeholder="Rechercher un genre, un type, un ID..."
+                   style="flex:1; padding:12px; font-size:14px; border-radius:8px;" onkeyup="filterTable()">
+            <span id="searchCount" style="font-weight:bold; color:var(--text-muted); font-size:12px;"></span>
+        </div>
     </div>
-</div>
+
     <div class="table-container">
-        <table class="main-table">
+        <table class="main-table" id="mainTable">
             <thead><tr id="thr"></tr></thead>
             <tbody id="tby"></tbody>
             <tfoot>
                 <tr>
-                    <td id="foot_label" colspan="12" style="text-align:right; font-weight:700; text-transform:uppercase; color: var(--text-muted);">Valeur Totale du Stock :</td>
+                    <td id="foot_label" colspan="12" style="text-align:right; font-weight:700; text-transform:uppercase; color:var(--text-muted);">Valeur Totale du Stock :</td>
                     <td id="foot_total" style="font-size:16px; font-weight:800; background:var(--text-main); color:var(--surface);">0.00 €</td>
                     <td></td>
                 </tr>
             </tfoot>
         </table>
     </div>
-    
+
     <div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center;">
         <button class="btn-danger" onclick="deleteSelected()">🗑️ Supprimer la sélection</button>
     </div>
@@ -283,354 +249,463 @@
 <div id="toast-container"></div>
 
 <script>
-    let inv = [];
-    let tvaR = [20, 10, 5.5,2];
-    let mrgR = [10, 20, 30, 50,60,70,80,90,100];
-    let nextId = 1001;
-    let hidden = [];
-    let bolded = [5, 6, 12];
+/* ═══════════════════════════════════════════
+   ÉTAT GLOBAL
+═══════════════════════════════════════════ */
+let inv    = [];
+let tvaR   = [20, 10, 5.5, 2];
+let mrgR   = [10, 20, 30, 50, 60, 70, 80, 90, 100];
+let nextId = 1001;
+let hidden = [];
+let bolded = [5, 6, 12];
 
-    const cols = [
-        { id: 0, n: `<input type="checkbox" id="selectAll" onchange="toggleSelectAll(this)">` }, 
-        { id: 1, n: "N°" }, { id: 2, n: "ID" },
-        { id: 3, n: "Genre" }, { id: 4, n: "Type" }, { id: 5, n: "Prix HT" },
-        { id: 6, n: "Stock" }, { id: 7, n: "TVA%" }, { id: 8, n: "Mt TVA" },
-        { id: 9, n: "HT+TVA" }, { id: 10, n: "Marge%" }, { id: 11, n: "TTC Un." },
-        { id: 12, n: "TOTAL" }, { id: 13, n: "Actions" }
-    ];
+const cols = [
+    { id:0,  n:`<input type="checkbox" id="selectAll" onchange="toggleSelectAll(this)">` },
+    { id:1,  n:"N°" },     { id:2,  n:"ID" },
+    { id:3,  n:"Genre" },  { id:4,  n:"Type" },
+    { id:5,  n:"Prix HT" },{ id:6,  n:"Stock" },
+    { id:7,  n:"TVA%" },   { id:8,  n:"Mt TVA" },
+    { id:9,  n:"HT+TVA" }, { id:10, n:"Marge%" },
+    { id:11, n:"TTC Un." },{ id:12, n:"TOTAL" },
+    { id:13, n:"Actions" }
+];
 
-    window.onload = () => {
-        initControls();
-        updateSelects();
-        render();
-    };
-function filterTable() {
-    const query = document.getElementById('mainSearch').value.toLowerCase();
-    const rows = document.querySelectorAll('#tby tr');
-    let visibleCount = 0;
+/* ── Ordre et largeurs des colonnes ── */
+const DEFAULT_ORDER  = [0,1,2,3,4,5,6,7,8,9,10,11,12,13];
+const DEFAULT_WIDTHS = {0:42,1:46,2:68,3:130,4:160,5:100,6:82,7:76,8:100,9:102,10:80,11:102,12:112,13:80};
 
-    rows.forEach(row => {
-        // On récupère tout le texte de la ligne
-        const text = row.innerText.toLowerCase();
-        
-        if (text.includes(query)) {
-            row.style.display = ""; // Affiche la ligne
-            visibleCount++;
-        } else {
-            row.style.display = "none"; // Cache la ligne
-        }
+let colOrder  = [...DEFAULT_ORDER];
+let colWidths = {...DEFAULT_WIDTHS};
+
+/* ═══════════════════════════════════════════
+   DRAG & DROP – EN-TÊTES TABLE
+═══════════════════════════════════════════ */
+let dragColSrc = null;
+
+function dragColStart(e, colId) {
+    dragColSrc = colId;
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', String(colId));
+    setTimeout(() => {
+        const th = document.querySelector(`#thr .col-${colId}`);
+        if (th) th.classList.add('col-dragging');
+    }, 0);
+}
+function dragColOver(e, colId) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    document.querySelectorAll('#thr th').forEach(t => t.classList.remove('col-drag-over'));
+    if (dragColSrc !== null && dragColSrc !== colId) {
+        const th = document.querySelector(`#thr .col-${colId}`);
+        if (th) th.classList.add('col-drag-over');
+    }
+}
+function dragColDrop(e, targetColId) {
+    e.preventDefault();
+    document.querySelectorAll('#thr th').forEach(t => t.classList.remove('col-drag-over','col-dragging'));
+    if (dragColSrc === null || dragColSrc === targetColId) return;
+    swapColOrder(dragColSrc, targetColId);
+    dragColSrc = null;
+}
+function dragColEnd() {
+    document.querySelectorAll('#thr th').forEach(t => t.classList.remove('col-dragging','col-drag-over'));
+    dragColSrc = null;
+}
+
+/* ═══════════════════════════════════════════
+   DRAG & DROP – BOUTONS CONTRÔLE
+═══════════════════════════════════════════ */
+let dragBtnSrc = null;
+
+function dragBtnStart(e, colId) {
+    dragBtnSrc = colId;
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', String(colId));
+    setTimeout(() => e.target.closest('button')?.classList.add('btn-dragging'), 0);
+}
+function dragBtnOver(e, colId) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    document.querySelectorAll('#controls_zone button').forEach(b => b.classList.remove('btn-drag-over'));
+    if (dragBtnSrc !== null && dragBtnSrc !== colId)
+        e.currentTarget.classList.add('btn-drag-over');
+}
+function dragBtnDrop(e, targetColId) {
+    e.preventDefault();
+    document.querySelectorAll('#controls_zone button').forEach(b => b.classList.remove('btn-drag-over','btn-dragging'));
+    if (dragBtnSrc === null || dragBtnSrc === targetColId) return;
+    swapColOrder(dragBtnSrc, targetColId);
+    dragBtnSrc = null;
+}
+function dragBtnEnd() {
+    document.querySelectorAll('#controls_zone button').forEach(b => b.classList.remove('btn-dragging','btn-drag-over'));
+    dragBtnSrc = null;
+}
+
+/* ── Déplacement effectif d'une colonne ── */
+function swapColOrder(srcId, tgtId) {
+    const si = colOrder.indexOf(srcId);
+    const ti = colOrder.indexOf(tgtId);
+    colOrder.splice(si, 1);
+    colOrder.splice(ti, 0, srcId);
+    initControls();
+    render();
+}
+
+function resetColOrder() {
+    colOrder  = [...DEFAULT_ORDER];
+    colWidths = {...DEFAULT_WIDTHS};
+    initControls();
+    render();
+    showToast('Colonnes réinitialisées.', 'success');
+}
+
+/* ═══════════════════════════════════════════
+   REDIMENSIONNEMENT DES COLONNES
+═══════════════════════════════════════════ */
+function resizeColStart(e, colId) {
+    e.stopPropagation();
+    e.preventDefault();
+    const startX  = e.clientX;
+    const startW  = colWidths[colId];
+    const handle  = e.currentTarget;
+    handle.classList.add('resizing');
+    document.body.classList.add('col-resizing');
+
+    function onMove(ev) {
+        const newW = Math.max(40, startW + ev.clientX - startX);
+        colWidths[colId] = newW;
+        /* MAJ directe du DOM pour fluidité – pas de re-render */
+        document.querySelectorAll(`.col-${colId}`).forEach(el => {
+            el.style.width    = newW + 'px';
+            el.style.minWidth = newW + 'px';
+            el.style.maxWidth = newW + 'px';
+        });
+        refreshTableWidth();
+    }
+    function onUp() {
+        handle.classList.remove('resizing');
+        document.body.classList.remove('col-resizing');
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup',   onUp);
+    }
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup',   onUp);
+}
+
+function refreshTableWidth() {
+    const total = colOrder.filter(id => !hidden.includes(id))
+                          .reduce((s, id) => s + colWidths[id], 0);
+    const tbl = document.getElementById('mainTable');
+    if (tbl) { tbl.style.width = total + 'px'; tbl.style.minWidth = total + 'px'; }
+}
+
+/* ═══════════════════════════════════════════
+   INIT & RENDER
+═══════════════════════════════════════════ */
+window.onload = () => { initControls(); updateSelects(); render(); };
+
+function initControls() {
+    const zone = document.getElementById('controls_zone');
+    const orderedCols = colOrder.filter(id => id !== 0).map(id => cols.find(c => c.id === id));
+    zone.innerHTML = orderedCols.map(c => `
+        <button class="btn-toggle ${hidden.includes(c.id)?'':'active-vis'} ${bolded.includes(c.id)?'active-bold':''}"
+                draggable="true"
+                onclick="handleColClick(event,${c.id})"
+                ondragstart="dragBtnStart(event,${c.id})"
+                ondragover="dragBtnOver(event,${c.id})"
+                ondrop="dragBtnDrop(event,${c.id})"
+                ondragend="dragBtnEnd()">
+            <span style="opacity:.35;font-size:9px;margin-right:2px;">⠿</span>${c.n}
+        </button>
+    `).join('');
+}
+
+function render() {
+    /* ── En-têtes ── */
+    const visibleOrder = colOrder.filter(id => !hidden.includes(id));
+    document.getElementById('thr').innerHTML = visibleOrder.map(id => {
+        const c   = cols.find(col => col.id === id);
+        const w   = colWidths[id];
+        const noDrag = id === 0;
+        const dragAttrs = noDrag ? '' :
+            `draggable="true"
+             ondragstart="dragColStart(event,${id})"
+             ondragover="dragColOver(event,${id})"
+             ondrop="dragColDrop(event,${id})"
+             ondragend="dragColEnd()"`;
+        const resizeH = noDrag ? '' :
+            `<div class="resize-handle" onmousedown="resizeColStart(event,${id})" title="Glisser pour redimensionner"></div>`;
+        return `<th class="col-${id}" style="width:${w}px;min-width:${w}px;max-width:${w}px;" ${dragAttrs}>${c.n}${resizeH}</th>`;
+    }).join('');
+
+    refreshTableWidth();
+
+    /* ── Corps ── */
+    const tby = document.getElementById('tby');
+    tby.innerHTML = '';
+    let totalVal = 0;
+
+    inv.forEach((item, index) => {
+        const prices = calculatePrices(item);
+        totalVal += prices.lineTot;
+        const row = document.createElement('tr');
+        if (item.sel) row.className = 'selected';
+
+        const cellData = [
+            `<input type="checkbox" ${item.sel?'checked':''} onchange="toggleItemSelection(${item.id},this.checked)">`,
+            index + 1,
+            `<span class="id-badge">${item.id}</span>`,
+            item.g, item.t,
+            `${item.h.toFixed(2)} €`,
+            item.s,
+            `${item.tv}%`,
+            `${prices.mtTva.toFixed(2)} €`,
+            `${prices.httva.toFixed(2)} €`,
+            `${item.ma}%`,
+            `${prices.ttc.toFixed(2)} €`,
+            `${prices.lineTot.toFixed(2)} €`,
+            `<button onclick="deleteItem(${item.id})" class="btn-danger" style="padding:6px 10px;" title="Supprimer">🗑️</button>`
+        ];
+
+        let html = '';
+        colOrder.forEach(i => {
+            if (hidden.includes(i)) return;
+            const isBold  = bolded.includes(i) ? 'force-bold' : '';
+            const w       = colWidths[i];
+            const cursor  = (i !== 0 && i !== 13) ? 'pointer' : 'default';
+            const clickEv = (i !== 0 && i !== 13)
+                ? `onclick="toggleItemSelection(${item.id},!${item.sel})"` : '';
+            html += `<td class="col-${i} ${isBold}" ${clickEv}
+                style="width:${w}px;min-width:${w}px;max-width:${w}px;cursor:${cursor};">${cellData[i]}</td>`;
+        });
+        row.innerHTML = html;
+        tby.appendChild(row);
     });
 
-    // Mise à jour du compteur de résultats
-    const countSpan = document.getElementById('searchCount');
-    if (query === "") {
-        countSpan.innerText = "";
-    } else {
-        countSpan.innerText = visibleCount + " résultat(s) trouvé(s)";
-    }
-    
-    // Optionnel : Recalculer le total du pied de page uniquement sur les lignes visibles
+    document.getElementById('foot_total').innerText = totalVal.toFixed(2) + ' €';
+    document.getElementById('foot_label').colSpan   = visibleOrder.length - 2;
+
+    const allSel = inv.length > 0 && inv.every(i => i.sel);
+    const masterCb = document.getElementById('selectAll');
+    if (masterCb) masterCb.checked = allSel;
+
+    updateFocusPanel();
+}
+
+/* ═══════════════════════════════════════════
+   RECHERCHE
+═══════════════════════════════════════════ */
+function filterTable() {
+    const q    = document.getElementById('mainSearch').value.toLowerCase();
+    const rows = document.querySelectorAll('#tby tr');
+    let vis    = 0;
+    rows.forEach(row => {
+        const match = row.innerText.toLowerCase().includes(q);
+        row.style.display = match ? '' : 'none';
+        if (match) vis++;
+    });
+    document.getElementById('searchCount').innerText = q ? `${vis} résultat(s)` : '';
     updateVisibleTotal();
 }
-
-// Fonction bonus pour que le total en bas s'adapte à la recherche
 function updateVisibleTotal() {
     const rows = document.querySelectorAll('#tby tr');
-    let total = 0;
-    
+    let total  = 0;
     rows.forEach(row => {
-        if (row.style.display !== "none") {
-            // On va chercher la cellule du total (colonne 12)
-            const cellTotal = row.querySelector('.col-12');
-            if (cellTotal) {
-                const val = parseFloat(cellTotal.innerText.replace('€', '').trim());
-                if (!isNaN(val)) total += val;
-            }
-        }
+        if (row.style.display === 'none') return;
+        const cell = row.querySelector('.col-12');
+        if (cell) { const v = parseFloat(cell.innerText.replace('€','').trim()); if (!isNaN(v)) total += v; }
     });
-    
-    document.getElementById('foot_total').innerText = total.toFixed(2) + " €";
+    document.getElementById('foot_total').innerText = total.toFixed(2) + ' €';
 }
-    function showToast(message, type = 'success') {
-        const container = document.getElementById('toast-container');
-        const toast = document.createElement('div');
-        toast.className = `toast ${type}`;
-        toast.innerText = message;
-        container.appendChild(toast);
-        setTimeout(() => toast.classList.add('show'), 10);
-        setTimeout(() => {
-            toast.classList.remove('show');
-            setTimeout(() => toast.remove(), 300);
-        }, 3000);
+
+/* ═══════════════════════════════════════════
+   GESTION DES COLONNES
+═══════════════════════════════════════════ */
+function handleColClick(e, id) {
+    if (e.shiftKey) {
+        bolded = bolded.includes(id) ? bolded.filter(i => i !== id) : [...bolded, id];
+    } else {
+        hidden = hidden.includes(id) ? hidden.filter(i => i !== id) : [...hidden, id];
     }
+    initControls();
+    render();
+}
 
-    function initControls() {
-        const zone = document.getElementById('controls_zone');
-        zone.innerHTML = cols.slice(1).map(c => `
-            <button class="btn-toggle ${hidden.includes(c.id) ? '' : 'active-vis'} ${bolded.includes(c.id) ? 'active-bold' : ''}" 
-                    onclick="handleColClick(event, ${c.id})">
-                ${c.n}
-            </button>
-        `).join('');
-    }
+/* ═══════════════════════════════════════════
+   SÉLECTION
+═══════════════════════════════════════════ */
+function toggleSelectAll(cb) {
+    inv.forEach(item => item.sel = cb.checked);
+    render();
+}
+function toggleItemSelection(id, isChecked) {
+    const item = inv.find(i => i.id === id);
+    if (item) item.sel = isChecked;
+    const cb = document.getElementById('selectAll');
+    if (cb) cb.checked = inv.length > 0 && inv.every(i => i.sel);
+    render();
+}
 
-    function handleColClick(e, id) {
-        if (e.shiftKey) {
-            bolded = bolded.includes(id) ? bolded.filter(i => i !== id) : [...bolded, id];
-        } else {
-            hidden = hidden.includes(id) ? hidden.filter(i => i !== id) : [...hidden, id];
-        }
-        initControls();
-        render();
-    }
-
-    function toggleDarkMode() {
-        document.body.classList.toggle('dark-mode');
-        const btn = document.getElementById('darkBtn');
-        btn.innerText = document.body.classList.contains('dark-mode') ? "☀️ Mode Jour" : "🌙 Mode Nuit";
-    }
-
-    // --- MISE À JOUR DU TABLEAU DE CONFIGURATION ---
-    function updateSelects() {
-        const createOptions = (arr) => [...arr].sort((a,b)=>b-a).map(r => `<option value="${r}">${r}%</option>`).join('');
-        const createBadges = (arr) => [...arr].sort((a,b)=>b-a).map(r => `<span class="rate-badge">${r}%</span>`).join('');
-        
-        // Menus déroulants
-        document.getElementById('sel_tva').innerHTML = createOptions(tvaR);
-        document.getElementById('sel_marge').innerHTML = createOptions(mrgR);
-        document.getElementById('bulk_tva_select').innerHTML = `<option value="">-- Choix TVA --</option>` + createOptions(tvaR);
-        document.getElementById('bulk_marge_select').innerHTML = `<option value="">-- Choix Marge --</option>` + createOptions(mrgR);
-        
-        // Affichage dans le tableau de config
-        document.getElementById('list_tva').innerHTML = createBadges(tvaR);
-        document.getElementById('list_marge').innerHTML = createBadges(mrgR);
-    }
-
-    function addRate(type) {
-        let added = false;
-        if(type === 'tva') {
-            const t = parseFloat(document.getElementById('nt').value);
-            if(t && !tvaR.includes(t)) { tvaR.push(t); added = true; document.getElementById('nt').value = ''; }
-        } else {
-            const m = parseFloat(document.getElementById('nm').value);
-            if(m && !mrgR.includes(m)) { mrgR.push(m); added = true; document.getElementById('nm').value = ''; }
-        }
-        
-        if(added) {
-            updateSelects();
-            showToast("Nouveau taux ajouté avec succès !");
-        }
-    }
-
-    function calculatePrices(item) {
-        const mtTva = item.h * (item.tv / 100);
-        const httva = item.h + mtTva;
-        const ttc = httva * (1 + item.ma / 100);
-        const lineTot = ttc * item.s;
-        return { mtTva, httva, ttc, lineTot };
-    }
-
-    function addItem() {
-        const genre = document.getElementById('in_g').value.trim();
-        const type = document.getElementById('in_t').value.trim();
-        
-        if(!genre || !type) {
-            showToast("Veuillez renseigner le Genre et le Type.", "error");
-            return;
-        }
-
-        inv.push({
-            id: nextId++, g: genre, t: type,
-            h: parseFloat(document.getElementById('in_h').value) || 0,
-            s: parseInt(document.getElementById('in_s').value) || 0,
-            tv: parseFloat(document.getElementById('sel_tva').value),
-            ma: parseFloat(document.getElementById('sel_marge').value),
-            sel: false
-        });
-        
-        document.getElementById('in_g').value = '';
-        document.getElementById('in_t').value = '';
-        document.getElementById('in_h').value = '';
-        document.getElementById('in_s').value = '';
-        document.getElementById('in_g').focus();
-        
-        showToast("Article ajouté.");
-        render();
-    }
-
-    function toggleSelectAll(cb) {
-        const isChecked = cb.checked;
-        inv.forEach(item => item.sel = isChecked);
-        render();
-    }
-
-    function toggleItemSelection(id, isChecked) {
-        const item = inv.find(i => i.id === id);
-        if(item) item.sel = isChecked;
-        
-        const allSelected = inv.length > 0 && inv.every(i => i.sel);
-        document.getElementById('selectAll').checked = allSelected;
-        
-        render();
-    }
-
-    // --- GESTION DU PANNEAU DE FOCUS ---
-    function updateFocusPanel() {
-        const selectedItems = inv.filter(i => i.sel);
-        const focusPanel = document.getElementById('focus_panel');
-
-        if (selectedItems.length === 1) {
-            const item = selectedItems[0];
-            const prices = calculatePrices(item);
-            
-            focusPanel.style.display = 'block';
-            focusPanel.innerHTML = `
-                <h3>🔍 ${item.g} - ${item.t} <span style="font-size:14px; font-weight:normal; opacity:0.8;">(Réf: ${item.id})</span></h3>
-                <div class="focus-grid">
-                    <div class="focus-item"><span>Prix unitaire HT</span><strong>${item.h.toFixed(2)} €</strong></div>
-                    <div class="focus-item"><span>Prix unitaire TTC</span><strong>${prices.ttc.toFixed(2)} €</strong></div>
-                    <div class="focus-item"><span>Quantité en Stock</span><strong>${item.s} unités</strong></div>
-                    <div class="focus-item"><span>TVA appliquée</span><strong>${item.tv}%</strong></div>
-                    <div class="focus-item"><span>Marge appliquée</span><strong>${item.ma}%</strong></div>
-                    <div class="focus-item" style="background: var(--surface); color: var(--primary);">
-                        <span>Valeur Totale TTC de la ligne</span><strong>${prices.lineTot.toFixed(2)} €</strong>
-                    </div>
+/* ═══════════════════════════════════════════
+   PANNEAU DE FOCUS
+═══════════════════════════════════════════ */
+function updateFocusPanel() {
+    const selected   = inv.filter(i => i.sel);
+    const focusPanel = document.getElementById('focus_panel');
+    if (selected.length === 1) {
+        const item = selected[0]; const prices = calculatePrices(item);
+        focusPanel.style.display = 'block';
+        focusPanel.innerHTML = `
+            <h3>🔍 ${item.g} - ${item.t} <span style="font-size:14px;font-weight:normal;opacity:.8;">(Réf: ${item.id})</span></h3>
+            <div class="focus-grid">
+                <div class="focus-item"><span>Prix unitaire HT</span><strong>${item.h.toFixed(2)} €</strong></div>
+                <div class="focus-item"><span>Prix unitaire TTC</span><strong>${prices.ttc.toFixed(2)} €</strong></div>
+                <div class="focus-item"><span>Quantité en Stock</span><strong>${item.s} unités</strong></div>
+                <div class="focus-item"><span>TVA appliquée</span><strong>${item.tv}%</strong></div>
+                <div class="focus-item"><span>Marge appliquée</span><strong>${item.ma}%</strong></div>
+                <div class="focus-item" style="background:var(--surface);color:var(--primary);">
+                    <span>Valeur Totale TTC</span><strong>${prices.lineTot.toFixed(2)} €</strong>
                 </div>
-            `;
-        } else if (selectedItems.length > 1) {
-            focusPanel.style.display = 'block';
-            focusPanel.innerHTML = `
-                <h3 style="margin:0; border:none; padding:0;">📦 ${selectedItems.length} articles sélectionnés</h3>
-                <p style="margin:10px 0 0 0; opacity:0.9;">Utilisez le panneau "Modification Groupée" ci-dessous pour modifier leur TVA ou Marge en un clic.</p>
-            `;
-        } else {
-            focusPanel.style.display = 'none';
-        }
+            </div>`;
+    } else if (selected.length > 1) {
+        focusPanel.style.display = 'block';
+        focusPanel.innerHTML = `
+            <h3 style="margin:0;border:none;padding:0;">📦 ${selected.length} articles sélectionnés</h3>
+            <p style="margin:10px 0 0 0;opacity:.9;">Utilisez le panneau "Modification Groupée" ci-dessous pour modifier leur TVA ou Marge en un clic.</p>`;
+    } else {
+        focusPanel.style.display = 'none';
     }
+}
 
-    function applyBulk(type) {
-        const selectId = type === 'tv' ? 'bulk_tva_select' : 'bulk_marge_select';
-        const val = parseFloat(document.getElementById(selectId).value);
-        if(isNaN(val)) return showToast("Veuillez choisir une valeur du menu déroulant.", "error");
-        
+/* ═══════════════════════════════════════════
+   MODIFICATION GROUPÉE
+═══════════════════════════════════════════ */
+function applyBulk(type) {
+    const id  = type === 'tv' ? 'bulk_tva_select' : 'bulk_marge_select';
+    const val = parseFloat(document.getElementById(id).value);
+    if (isNaN(val)) return showToast('Veuillez choisir une valeur.', 'error');
+    let count = 0;
+    inv.forEach(item => { if (item.sel) { item[type] = val; count++; } });
+    count === 0 ? showToast('Aucun article sélectionné.', 'error')
+                : (showToast(`Mise à jour de ${count} article(s).`), render());
+}
+function applySplit() {
+    const x = parseFloat(document.getElementById('split_val').value) || 2;
+    let count = 0;
+    inv.forEach(i => { if (i.sel) { i.h /= x; i.s *= x; count++; } });
+    count === 0 ? showToast('Aucun article sélectionné.', 'error')
+                : (showToast(`Scission appliquée sur ${count} article(s).`), render());
+}
+
+/* ═══════════════════════════════════════════
+   CRUD
+═══════════════════════════════════════════ */
+function addItem() {
+    const genre = document.getElementById('in_g').value.trim();
+    const type  = document.getElementById('in_t').value.trim();
+    if (!genre || !type) return showToast('Veuillez renseigner le Genre et le Type.', 'error');
+    inv.push({ id:nextId++, g:genre, t:type,
+        h: parseFloat(document.getElementById('in_h').value) || 0,
+        s: parseInt(document.getElementById('in_s').value)   || 0,
+        tv: parseFloat(document.getElementById('sel_tva').value),
+        ma: parseFloat(document.getElementById('sel_marge').value),
+        sel: false
+    });
+    ['in_g','in_t','in_h','in_s'].forEach(i => document.getElementById(i).value='');
+    document.getElementById('in_g').focus();
+    showToast('Article ajouté.'); render();
+}
+function deleteItem(id) { inv = inv.filter(i => i.id !== id); render(); }
+function deleteSelected() {
+    const before = inv.length;
+    inv = inv.filter(i => !i.sel);
+    const del = before - inv.length;
+    if (del > 0) { showToast(`${del} article(s) supprimé(s).`); const cb = document.getElementById('selectAll'); if(cb) cb.checked=false; }
+    render();
+}
+
+/* ═══════════════════════════════════════════
+   CALCULS PRIX
+═══════════════════════════════════════════ */
+function calculatePrices(item) {
+    const mtTva   = item.h * (item.tv / 100);
+    const httva   = item.h + mtTva;
+    const ttc     = httva * (1 + item.ma / 100);
+    const lineTot = ttc * item.s;
+    return { mtTva, httva, ttc, lineTot };
+}
+
+/* ═══════════════════════════════════════════
+   TAUX TVA / MARGE
+═══════════════════════════════════════════ */
+function updateSelects() {
+    const opts   = arr => [...arr].sort((a,b)=>b-a).map(r=>`<option value="${r}">${r}%</option>`).join('');
+    const badges = arr => [...arr].sort((a,b)=>b-a).map(r=>`<span class="rate-badge">${r}%</span>`).join('');
+    document.getElementById('sel_tva').innerHTML           = opts(tvaR);
+    document.getElementById('sel_marge').innerHTML         = opts(mrgR);
+    document.getElementById('bulk_tva_select').innerHTML   = `<option value="">-- Choix TVA --</option>` + opts(tvaR);
+    document.getElementById('bulk_marge_select').innerHTML = `<option value="">-- Choix Marge --</option>` + opts(mrgR);
+    document.getElementById('list_tva').innerHTML          = badges(tvaR);
+    document.getElementById('list_marge').innerHTML        = badges(mrgR);
+}
+function addRate(type) {
+    let added = false;
+    if (type==='tva') { const t=parseFloat(document.getElementById('nt').value); if(t&&!tvaR.includes(t)){tvaR.push(t);added=true;document.getElementById('nt').value='';} }
+    else              { const m=parseFloat(document.getElementById('nm').value); if(m&&!mrgR.includes(m)){mrgR.push(m);added=true;document.getElementById('nm').value='';} }
+    if (added) { updateSelects(); showToast('Nouveau taux ajouté !'); }
+}
+
+/* ═══════════════════════════════════════════
+   IMPORT / EXPORT CSV
+═══════════════════════════════════════════ */
+function exportCSV() {
+    if (!inv.length) return showToast('Le catalogue est vide.','error');
+    let csv = '\uFEFFID;Genre;Type;HT;Stock;TVA;Marge\n';
+    inv.forEach(i => csv += `${i.id};${i.g};${i.t};${i.h};${i.s};${i.tv};${i.ma}\n`);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+    a.download = `Catalogue_Export_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+}
+function importCSV(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+        const rows = ev.target.result.split('\n').slice(1);
         let count = 0;
-        inv.forEach(item => { if(item.sel) { item[type] = val; count++; } });
-        
-        if(count === 0) showToast("Aucun article sélectionné.", "error");
-        else { showToast(`Mise à jour de ${count} article(s).`); render(); }
-    }
-
-    function applySplit() {
-        const x = parseFloat(document.getElementById('split_val').value) || 2;
-        let count = 0;
-        inv.forEach(i => { if(i.sel) { i.h /= x; i.s *= x; count++; } });
-        
-        if(count === 0) showToast("Aucun article sélectionné.", "error");
-        else { showToast(`Scission appliquée sur ${count} article(s).`); render(); }
-    }
-
-    function deleteItem(id) { inv = inv.filter(i => i.id !== id); render(); }
-
-    function deleteSelected() { 
-        const before = inv.length;
-        inv = inv.filter(i => !i.sel); 
-        const deleted = before - inv.length;
-        if(deleted > 0) {
-            showToast(`${deleted} article(s) supprimé(s).`);
-            document.getElementById('selectAll').checked = false;
-        }
-        render(); 
-    }
-
-    function exportCSV() {
-        if(inv.length === 0) return showToast("Le catalogue est vide.", "error");
-        let csv = "\uFEFFID;Genre;Type;HT;Stock;TVA;Marge\n";
-        inv.forEach(i => csv += `${i.id};${i.g};${i.t};${i.h};${i.s};${i.tv};${i.ma}\n`);
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `Catalogue_Export_${new Date().toISOString().split('T')[0]}.csv`;
-        a.click();
-    }
-
-    function importCSV(e) {
-        const file = e.target.files[0];
-        if(!file) return;
-        const reader = new FileReader();
-        reader.onload = (event) => {
-            const rows = event.target.result.split("\n").slice(1);
-            let count = 0;
-            rows.forEach(r => {
-                if(!r.trim()) return;
-                const c = r.split(";");
-                if(c.length >= 6) {
-                    const tv = parseFloat(c[5]) || 20;
-                    const ma = parseFloat(c[6]) || 20;
-                    if(!tvaR.includes(tv)) tvaR.push(tv);
-                    if(!mrgR.includes(ma)) mrgR.push(ma);
-                    inv.push({ id: parseInt(c[0]) || nextId++, g: c[1], t: c[2], h: parseFloat(c[3]) || 0, s: parseInt(c[4]) || 0, tv, ma, sel: false });
-                    count++;
-                }
-            });
-            updateSelects();
-            render();
-            showToast(`${count} article(s) importé(s).`);
-            document.getElementById('csvIn').value = '';
-        };
-        reader.readAsText(file);
-    }
-
-    function render() {
-        document.getElementById('thr').innerHTML = cols.map(c => hidden.includes(c.id) ? '' : `<th class="col-${c.id}">${c.n}</th>`).join('');
-        const tby = document.getElementById('tby');
-        tby.innerHTML = '';
-        let totalVal = 0;
-
-        inv.forEach((item, index) => {
-            const prices = calculatePrices(item);
-            totalVal += prices.lineTot;
-
-            const row = document.createElement('tr');
-            if(item.sel) row.className = 'selected';
-
-            const cellData = [
-                `<input type="checkbox" ${item.sel ? 'checked' : ''} onchange="toggleItemSelection(${item.id}, this.checked)">`,
-                index + 1,
-                `<span class="id-badge">${item.id}</span>`,
-                item.g, item.t,
-                `${item.h.toFixed(2)} €`,
-                item.s,
-                `${item.tv}%`,
-                `${prices.mtTva.toFixed(2)} €`,
-                `${prices.httva.toFixed(2)} €`,
-                `${item.ma}%`,
-                `${prices.ttc.toFixed(2)} €`,
-                `${prices.lineTot.toFixed(2)} €`,
-                `<button onclick="deleteItem(${item.id})" class="btn-danger" style="padding:6px 10px;" title="Supprimer">🗑️</button>`
-            ];
-
-            let htmlContent = '';
-            cellData.forEach((content, i) => {
-                if (hidden.includes(i)) return;
-                const isBold = bolded.includes(i) ? 'force-bold' : '';
-                htmlContent += `<td class="col-${i} ${isBold}" onclick="if(${i}!==0 && ${i}!==13) toggleItemSelection(${item.id}, !${item.sel})" style="cursor:pointer;">${content}</td>`;
-            });
-
-            row.innerHTML = htmlContent;
-            tby.appendChild(row);
+        rows.forEach(r => {
+            if (!r.trim()) return;
+            const c = r.split(';');
+            if (c.length >= 6) {
+                const tv=parseFloat(c[5])||20, ma=parseFloat(c[6])||20;
+                if (!tvaR.includes(tv)) tvaR.push(tv);
+                if (!mrgR.includes(ma)) mrgR.push(ma);
+                inv.push({id:parseInt(c[0])||nextId++,g:c[1],t:c[2],h:parseFloat(c[3])||0,s:parseInt(c[4])||0,tv,ma,sel:false});
+                count++;
+            }
         });
+        updateSelects(); render(); showToast(`${count} article(s) importé(s).`);
+        document.getElementById('csvIn').value='';
+    };
+    reader.readAsText(file);
+}
 
-        document.getElementById('foot_total').innerText = totalVal.toFixed(2) + " €";
-        document.getElementById('foot_label').colSpan = cols.length - hidden.length - 2;
-        
-        const allSelected = inv.length > 0 && inv.every(i => i.sel);
-        const masterCb = document.getElementById('selectAll');
-        if(masterCb) masterCb.checked = allSelected;
-
-        // Met à jour le panneau de focus à chaque rendu
-        updateFocusPanel();
-    }
+/* ═══════════════════════════════════════════
+   MODE NUIT / TOAST
+═══════════════════════════════════════════ */
+function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+    document.getElementById('darkBtn').innerText =
+        document.body.classList.contains('dark-mode') ? '☀️ Mode Jour' : '🌙 Mode Nuit';
+}
+function showToast(message, type='success') {
+    const c = document.getElementById('toast-container');
+    const t = document.createElement('div');
+    t.className = `toast ${type}`; t.innerText = message; c.appendChild(t);
+    setTimeout(()=>t.classList.add('show'),10);
+    setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),300);},3000);
+}
 </script>
-
 </body>
 </html>
